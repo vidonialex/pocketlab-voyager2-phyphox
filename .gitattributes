@@ -1,0 +1,15 @@
+# Preserve the exact approved v0.9.8 artifact bytes across Git checkouts.
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/CITATION.cff text eol=lf
+/docs/index.html text eol=lf
+/release_manifest_v098.json text eol=lf
+/scripts/check_release.py text eol=lf
+/scripts/check_v098*.py text eol=lf
+/scripts/fixtures/v098/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/docs/manual/v098/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/docs/experiments/Voyager2_v098_*.phyphox -text
+/docs/releases/v098/** -text
+/docs/qr/offline/v098/*.png -text
+/docs/qr/online_v098.png -text
+/docs/downloads/Voyager2_v098_Offline_QR_DE.zip -text

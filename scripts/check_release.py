@@ -95,8 +95,14 @@ def check_experiment(path, version='v0.9.6', ir=False):
     assert '(Pa)' in next(d.get('name') for d in data if d.text == 'press')
     assert '(°C)' in next(d.get('name') for d in data if d.text == 'probe')
     help_text = ' '.join(e.get('label', '') for e in root.findall('./views/view/info'))
-    assert 'Referenztemperatur' in help_text and 'keine Kalibrierung' in help_text
-    assert 'keine geräteinternen Zeitstempel' in root.findtext('description')
+    if version == 'v0.9.8':
+        assert 'Referenzthermometer' in help_text and 'ersetzt jedoch keine Kalibrierung' in help_text
+    else:
+        assert 'Referenztemperatur' in help_text and 'keine Kalibrierung' in help_text
+    if version == 'v0.9.8':
+        assert 'keinen geräteinternen Erfassungszeitstempeln' in root.findtext('description')
+    else:
+        assert 'keine geräteinternen Zeitstempel' in root.findtext('description')
     return root
 
 

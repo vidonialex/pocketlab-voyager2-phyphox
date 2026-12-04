@@ -1,0 +1,5 @@
+Unveränderte LaTeX-Quelle: Thesis_writing_Phy/anhang/betriebsanleitung_v098.tex
+PDF: Seiten 22–29 (PDF-Seiten, gedruckt 21–28) der vorhandenen main.pdf; Inhalt und Seitenlayout unverändert extrahiert.
+main.tex und main.pdf wurden nicht verändert.
+Quell-PDF SHA256: ad48e22957391833b8322ea4cda702326e1b8031e98eda322b164a55d355c91b
+LaTeX SHA256: a515cebc8f5c052975aabf3628c301166963b7244999b713f962f4c4d1c45320

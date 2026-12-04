@@ -1,0 +1,235 @@
+% PocketLab Voyager 2 -- Betriebsanleitung als Anhang
+% Voraussetzung in main.tex: amsmath, amssymb, array, booktabs,
+% longtable, tabularx, csquotes, hyperref/xurl, babel (ngerman).
+% Einbindung: \appendix \input{betriebsanleitung_v098}
+
+\begingroup
+\emergencystretch=2em
+
+\section{Betriebsanleitung zur phyphox-Integration des PocketLab Voyager 2}
+\label{app:voyager2_betriebsanleitung}
+
+\subsection{Zweck und Voraussetzungen}
+\label{app:voyager2_zweck}
+
+Diese Experimentkonfiguration verbindet den PocketLab Voyager 2 unmittelbar über Bluetooth Low Energy (BLE) mit phyphox. Zehn auswählbare Messgruppen liefern insgesamt 16 numerische Messkanäle. Die Messdaten können in Echtzeit angezeigt und als CSV-Datei exportiert werden. Weder die Firmware des Messgeräts noch die phyphox-Anwendung müssen dafür verändert werden.
+
+Für die Nutzung werden ein eingeschalteter PocketLab Voyager 2, ein Smartphone mit aktivem Bluetooth und der phyphox-App sowie eine der zum Gerät passenden \texttt{.phyphox}-Experimentdateien benötigt. Bluetooth-Berechtigungen sind bei Bedarf in Android zu erteilen. Eine bereits bestehende Verbindung der PocketLab-App oder einer anderen Bluetooth-Anwendung zum Gerät ist vor der Verbindung mit phyphox zu beenden.
+
+\subsection{Experimentdatei importieren und Gerät auswählen}
+\label{app:voyager2_import}
+
+\begin{enumerate}
+  \item Die passende Experimentdatei (Deutsch oder Deutsch/Englisch) auf dem Smartphone speichern und in phyphox öffnen beziehungsweise importieren.
+  \item Den Voyager 2 einschalten und Bluetooth am Smartphone aktivieren.
+  \item Im Experiment die Bluetooth-Verbindung herstellen. Sind mehrere Geräte verfügbar, den zum physischen Gerät passenden Namen wählen.
+  \item Anschließend in der Ansicht \enquote{Sensorauswahl} die gewünschten Messgrößen aktivieren.
+\end{enumerate}
+
+\paragraph{Gerätename und Nummerierung.}
+Der im Experiment verwendete Bluetooth-Namensfilter lautet \texttt{PL Voyager 2}. Dieser Text muss im Gerätenamen zusammenhängend und mit unveränderter Schreibweise einschließlich der Leerzeichen enthalten sein. Zur eindeutigen Zuordnung mehrerer Geräte empfiehlt sich eine fortlaufende Kennzeichnung, beispielsweise \texttt{PL Voyager 2-01}. Dieselbe Nummer sollte auf dem Gehäuse erkennbar sein. Die Umbenennung erfolgt außerhalb von phyphox über die offizielle PocketLab-Software; sie ist keine Funktion dieser Integration. Die vollständige Anleitung ist in der Projektdokumentation \enquote{Bluetooth-Gerätenamen und Nummerierung} enthalten: \url{https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/docs/BLUETOOTH_GERAETENAMEN.md}.
+
+\subsection{Messung durchführen}
+\label{app:voyager2_ablauf}
+
+\subsubsection{Messung starten}
+
+Die phyphox-Aufzeichnung und der BLE-Datenstrom des Voyager 2 werden getrennt gesteuert. Für einen zuverlässigen Ablauf ist die folgende Reihenfolge vorgesehen:
+
+\begin{enumerate}
+  \item In \enquote{Sensorauswahl} mindestens eine Messgröße aktivieren.
+  \item Die phyphox-Aufzeichnung über das Dreieck-Symbol (\(\blacktriangleright\)) oben rechts starten.
+  \item Anschließend \enquote{Messdaten STARTEN} (englisch: \enquote{START DATA}) betätigen. Dadurch wird der Datenstrom des Voyager 2 aktiviert.
+  \item Unter \enquote{Bewegung} beziehungsweise \enquote{Umgebung} die Messwerte und Diagramme beobachten.
+\end{enumerate}
+
+Die umgekehrte Startreihenfolge erwies sich insbesondere nach dem Pausieren und Wiederaufnehmen als nicht zuverlässig. Die empfohlene Reihenfolge gilt daher auch für die Fortsetzung einer pausierten Messung.
+
+\subsubsection{Messgrößen während einer Aufzeichnung wechseln}
+
+Ein Wechsel zwischen den vier Ansichten unterbricht die Aufzeichnung nicht. Um die tatsächliche Messgrößenauswahl zu verändern, ist jedoch die BLE-Datenübertragung anzuhalten:
+
+\begin{enumerate}
+  \item \enquote{Messdaten STOPPEN} (englisch: \enquote{STOP DATA}) betätigen.
+  \item Gewünschte Messgrößen in \enquote{Sensorauswahl} aktivieren beziehungsweise deaktivieren.
+  \item \enquote{Messdaten STARTEN} erneut betätigen.
+\end{enumerate}
+
+Die Aufzeichnung in phyphox kann währenddessen weiterlaufen; zuvor gespeicherte Messwerte bleiben erhalten. Bei einer zwischenzeitlich pausierten phyphox-Aufzeichnung ist zuerst diese fortzusetzen und danach der BLE-Datenstrom zu starten.
+
+\subsubsection{Messung geordnet beenden und exportieren}
+\label{app:voyager2_beenden}
+
+\begin{enumerate}
+  \item Zuerst \enquote{Messdaten STOPPEN} betätigen, um die Datenübertragung des Voyager 2 anzuhalten.
+  \item Falls die Statusanzeige \enquote{Wartende BLE-Benachrichtigungen} noch ausstehende Benachrichtigungen meldet, deren Verarbeitung abwarten. Die phyphox-Aufzeichnung bleibt währenddessen aktiv.
+  \item Erst danach die phyphox-Aufzeichnung pausieren.
+  \item Über \enquote{\(\vdots\) \textrightarrow{} Daten exportieren \textrightarrow{} CSV} die Messdaten speichern oder teilen. Erst nach erfolgreichem Export das Experiment verlassen.
+\end{enumerate}
+
+Dieser Ablauf reduziert das Risiko unvollständig verarbeiteter Messdaten, garantiert jedoch keine verlustfreie Funkübertragung. Das Papierkorb-Symbol löscht aufgezeichnete Messwerte und sollte erst nach erfolgreichem Export verwendet werden.
+
+\subsection{Ansichten und Messgrößen}
+\label{app:voyager2_ansichten}
+
+Die Experimentoberfläche enthält die vier Ansichten \enquote{Sensorauswahl}, \enquote{Bewegung}, \enquote{Umgebung} und \enquote{Status}. In der zweisprachigen Variante heißen sie \enquote{Sensor Selection}, \enquote{Motion}, \enquote{Environment} und \enquote{Status}. Alle Ansichten verfügen über eine aufklappbare Hilfe.
+
+\subsubsection{Bewegung}
+
+Beschleunigung, Winkelgeschwindigkeit und Magnetfeld werden jeweils in den Komponenten X, Y und Z dargestellt. Die farbliche Zuordnung lautet X: Rot, Y: Blau, Z: Grün. Bei aufrecht ausgerichteten Achsenpfeilen auf der LED-Seite zeigt +X nach rechts, +Y nach oben und +Z senkrecht aus der LED-Seite heraus. Für die Orientierung und das Vorzeichen von Drehungen gilt die Rechte-Hand-Regel.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Messgröße & Anzeige/CSV & Umrechnung der BLE-Werte \\
+\midrule
+Beschleunigung & \(\mathrm{m/s^2}\) & \(1\,g_0=9{,}80665\,\mathrm{m/s^2}\) \\
+Winkelgeschwindigkeit & \(\mathrm{rad/s}\) & \(1\,{}^{\circ}\!/\mathrm{s}=\pi/180\,\mathrm{rad/s}\) \\
+Magnetfeld & \(\mathrm{\mu T}\) & \(1\,\mathrm{\mu T}=10^{-6}\,\mathrm{T}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bei ruhendem Sensor beträgt der Betrag der vom Beschleunigungssensor gemessenen spezifischen Kraft typischerweise etwa \(9{,}81\,\mathrm{m/s^2}\). Die Magnetfeldkomponenten hängen von der Ausrichtung des Sensors im Magnetfeld ab.
+
+\subsubsection{Umgebung}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Deutsch & Englisch & Anzeige & CSV \\
+\midrule
+Temperatursonde & Temperature Probe & \(^{\circ}\mathrm{C}\) & \(^{\circ}\mathrm{C}\) \\
+Interne Temperatur & Internal Temperature & \(^{\circ}\mathrm{C}\) & \(^{\circ}\mathrm{C}\) \\
+Luftdruck & Barometric Pressure & hPa & Pa \\
+Relative Luftfeuchtigkeit & Relative Humidity & \% & \% \\
+Hitzeindex & Heat Index & \(^{\circ}\mathrm{C}\) & \(^{\circ}\mathrm{C}\) \\
+Beleuchtungsstärke & Illuminance & lx & lx \\
+IR-Entfernung & IR Rangefinder & m & m \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Die Temperatursonde muss extern am Voyager 2 angeschlossen sein. Die interne Temperatur kann von der Umgebungstemperatur abweichen. Der Luftdruck wird in phyphox in hPa angezeigt, im CSV-Export jedoch in Pa ausgegeben (\(1\,\mathrm{hPa}=100\,\mathrm{Pa}\)). Die relative Luftfeuchtigkeit ist kein Volumenanteil von Wasserdampf. Der Hitzeindex ist eine aus Temperatur und Luftfeuchtigkeit abgeleitete Größe, die der Voyager 2 als Messwert überträgt; phyphox berechnet sie nicht selbst.
+
+\paragraph{IR-Entfernung.}
+Nach den technischen Herstellerangaben besitzt der IR-Entfernungssensor des Voyager 2 einen Messbereich von \(0{,}001\) bis \(6{,}0\,\mathrm{m}\). Werte außerhalb dieses Bereichs sind nicht als gültige Entfernungsmessungen zu interpretieren. Die Diagrammachse ist auf \(0\) bis \(6\,\mathrm{m}\) begrenzt. Werte außerhalb dieses Bereichs bleiben in der numerischen Anzeige und im CSV-Export enthalten und werden weder automatisch korrigiert noch entfernt. Die Bedeutung der bei den Untersuchungen beobachteten negativen Werte und Werte um \(8{,}191\,\mathrm{m}\) wurde nicht zweifelsfrei geklärt; ein bestimmter Fehlercode ist daher nicht nachgewiesen. Die Herstellerangabe zum Messbereich ist dokumentiert unter \url{https://support.thepocketlab.com/knowledge/pocketlab-voyager-2-specifications}.
+
+\subsubsection{Status}
+
+Die Statusansicht dient zur Fehlerbehebung und technischen Diagnose. Die wichtigsten Anzeigen sind:
+
+\begin{description}
+  \item[Letzter Befehl:] \(1\) für START, \(0\) für STOPP, \(-1\) solange kein Befehl ausgelöst wurde. Daraus folgt keine Bestätigung der Sensorantwort.
+  \item[Ausgewählte Datenkanäle:] Anzahl der numerischen Kanäle. Die drei Bewegungsgruppen belegen jeweils drei Kanäle, die übrigen Gruppen je einen.
+  \item[Erwartete Float32-Werte/Paket:] Erwartete Anzahl entsprechend der aktiven Sensorauswahl.
+  \item[Startfilter:] Status des ersten passenden Pakets für die gefilterten Umgebungsgrößen.
+  \item[Float32-Werte (letzter Prüfschritt):] Diagnosewert des jüngsten Verarbeitungsschritts; null ist auch bei bereits gespeicherten Messdaten möglich.
+  \item[Gespeicherte Werte:] Umfang der aktuell gespeicherten Messwerte, kein unbegrenzter Gesamtzähler seit Messbeginn.
+  \item[Wartende BLE-Benachrichtigungen:] Noch zwischengespeicherte, zur Verarbeitung vorgesehene Benachrichtigungen.
+  \item[Verworfene BLE-Benachrichtigungen:] Softwareseitig verworfene Benachrichtigungen; der Wert misst keine tatsächliche Funkverlustrate.
+\end{description}
+
+\subsection{Datenqualität, Zeitbasis und Grenzen}
+\label{app:voyager2_grenzen}
+
+Nach dem Start des BLE-Datenstroms werden die Messwerte der ersten akzeptierten Benachrichtigung für die sechs Messgruppen Temperatursonde, interne Temperatur, Luftdruck, relative Luftfeuchtigkeit, Hitzeindex und Beleuchtungsstärke nicht gespeichert. Dieser Initialisierungsfilter betrifft weder die Bewegungssensoren noch den IR-Entfernungssensor und ersetzt keine Kalibrierung.
+
+Die Zeitwerte werden aus den BLE-Empfangszeitpunkten unter Verwendung eines Rekonstruktionsintervalls von \(\Delta t=0{,}05\,\mathrm{s}\) gebildet und auf eine monoton steigende Folge gebracht. Es handelt sich nicht um geräteinterne Erfassungszeitstempel. Fehlende Messwerte werden nicht interpoliert. Die zeitliche Synchronisation verschiedener Messgrößen und die tatsächlichen Erfassungszeitpunkte wurden nicht quantitativ nachgewiesen.
+
+Bis zu acht BLE-Benachrichtigungen können pro Analysezyklus verarbeitet werden; zusätzliche Benachrichtigungen bleiben zunächst zwischengespeichert. Ungültige Mischstapel werden verworfen. Die Messwertcontainer sind auf höchstens 12\,000 Werte pro Kanal begrenzt; längere Aufzeichnungen können daher ältere Werte überschreiben. Ein rechtzeitiger CSV-Export ist empfehlenswert. Die Integration wurde nicht unabhängig kalibriert und ihre Messgenauigkeit nicht quantitativ validiert.
+
+\subsection{CSV-Export und Interpretation}
+\label{app:voyager2_csv}
+
+Der gemeinsame CSV-Export umfasst 26 Spalten mit zehn zugehörigen Zeitreihen und 16 numerischen Messkanälen. Die Spaltenreihenfolge ist fest. Jede Messgruppe besitzt eine eigene Zeitspalte; bei unterschiedlich langen Messreihen entsprechen gleiche Zeilennummern nicht zwingend gleichen Messzeitpunkten. Fehlende Tabellenfelder werden gegebenenfalls als \texttt{NaN} (\enquote{Not a Number}) dargestellt und dürfen nicht ungeprüft als null interpretiert werden.
+
+Die nachstehende Übersicht zeigt die Spalten der deutschen und deutsch-englischen Experimentvariante mit gekürzten Bezeichnungen. Im tatsächlichen CSV-Export enthalten die Zeitspalten zusätzlich den Hinweis auf die Schätzung der Zeitwerte. Die Einheiten und Datenreihen sind in beiden Varianten identisch.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{.435\linewidth}>{\raggedright\arraybackslash}p{.435\linewidth}@{}}
+\toprule
+Nr. & Deutsch & Englisch \\
+\midrule
+\endfirsthead
+\toprule
+Nr. & Deutsch (Fortsetzung) & Englisch (continued) \\
+\midrule
+\endhead
+ 1 & Beschleunigung -- Zeit (s) & Acceleration -- Time (s) \\
+ 2 & Beschleunigung X (m/s\(^{2}\)) & Acceleration X (m/s\(^{2}\)) \\
+ 3 & Beschleunigung Y (m/s\(^{2}\)) & Acceleration Y (m/s\(^{2}\)) \\
+ 4 & Beschleunigung Z (m/s\(^{2}\)) & Acceleration Z (m/s\(^{2}\)) \\
+ 5 & Winkelgeschwindigkeit -- Zeit (s) & Angular Velocity -- Time (s) \\
+ 6 & Winkelgeschwindigkeit X (rad/s) & Angular Velocity X (rad/s) \\
+ 7 & Winkelgeschwindigkeit Y (rad/s) & Angular Velocity Y (rad/s) \\
+ 8 & Winkelgeschwindigkeit Z (rad/s) & Angular Velocity Z (rad/s) \\
+ 9 & Magnetfeld -- Zeit (s) & Magnetic Field -- Time (s) \\
+10 & Magnetfeld X (\(\mu\)T) & Magnetic Field X (\(\mu\)T) \\
+11 & Magnetfeld Y (\(\mu\)T) & Magnetic Field Y (\(\mu\)T) \\
+12 & Magnetfeld Z (\(\mu\)T) & Magnetic Field Z (\(\mu\)T) \\
+13 & Interne Temperatur -- Zeit (s) & Internal Temperature -- Time (s) \\
+14 & Interne Temperatur (\(^{\circ}\)C) & Internal Temperature (\(^{\circ}\)C) \\
+15 & Luftdruck -- Zeit (s) & Barometric Pressure -- Time (s) \\
+16 & Luftdruck (Pa) & Barometric Pressure (Pa) \\
+17 & Relative Luftfeuchtigkeit -- Zeit (s) & Relative Humidity -- Time (s) \\
+18 & Relative Luftfeuchtigkeit (\%) & Relative Humidity (\%) \\
+19 & Hitzeindex -- Zeit (s) & Heat Index -- Time (s) \\
+20 & Hitzeindex (\(^{\circ}\)C) & Heat Index (\(^{\circ}\)C) \\
+21 & Beleuchtungsstärke -- Zeit (s) & Illuminance -- Time (s) \\
+22 & Beleuchtungsstärke (lx) & Illuminance (lx) \\
+23 & Temperatursonde -- Zeit (s) & Temperature Probe -- Time (s) \\
+24 & Temperatursonde (\(^{\circ}\)C) & Temperature Probe (\(^{\circ}\)C) \\
+25 & IR-Entfernung -- Zeit (s) & IR Rangefinder -- Time (s) \\
+26 & IR-Entfernung (m) & IR Rangefinder (m) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Fehlerbehebung}
+\label{app:voyager2_fehler}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Beobachtung & Maßnahmen \\
+\midrule
+Keine Messwerte oder keine Kurve & Bluetooth-Verbindung prüfen, mindestens eine Messgröße wählen, zuerst phyphox-Aufzeichnung über \(\blacktriangleright\), danach \enquote{Messdaten STARTEN} aktivieren. \\
+Keine Sensorverbindung & Gerät einschalten, gegebenenfalls andere PocketLab-/Bluetooth-Verbindungen beenden und das Experiment erneut öffnen. Gerätenamensfilter beachten. \\
+Verbindung abgebrochen & Wiederverbindung abwarten. Nach einer Pause zuerst die phyphox-Aufzeichnung und danach den BLE-Datenstrom wieder starten. \\
+Unplausible Messwerte & Sensorauswahl und physikalische Bedingungen prüfen. Kurze Einschwingvorgänge nach einer Umstellung sind möglich. Außerhalb des IR-Messbereichs liegende Werte nicht als gültige Entfernung interpretieren. \\
+Keine oder unvollständige CSV-Werte & Export nach Beendigung des Datenstroms durchführen. Individuelle Zeitspalten beachten; \texttt{NaN} ist kein Nullwert. \\
+Ausstehende Benachrichtigungen & Vor dem Pausieren nach \enquote{Messdaten STOPPEN} noch zwischengespeicherte Benachrichtigungen verarbeiten lassen. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{English quick reference}
+\label{app:voyager2_english}
+
+\begin{enumerate}
+  \item Import the German/English \texttt{.phyphox} experiment, turn on Voyager 2 and enable Bluetooth on the phone.
+  \item Connect the device whose name contains the exact text \texttt{PL Voyager 2}; numbered names such as \texttt{PL Voyager 2-01} help distinguish devices. Renaming is performed in the official PocketLab software, not in phyphox.
+  \item Select the desired quantities in \enquote{Sensor Selection}. Start phyphox recording with \(\blacktriangleright\), then tap \enquote{START DATA}.
+  \item To change the selection, tap \enquote{STOP DATA}, adjust the switches and tap \enquote{START DATA} again. Previously recorded values are retained.
+  \item To finish, tap \enquote{STOP DATA} first. If BLE notifications are still buffered, allow them to be processed. Then pause recording, export the data as CSV and only afterwards leave the experiment.
+\end{enumerate}
+
+\noindent\textbf{IR rangefinder:} The specified measurement range is 0.001--6.0 m. Values outside this range should not be interpreted as valid distance measurements. The graph axis is limited to 0--6 m, while out-of-range values remain available in the numerical display and CSV export without automatic correction or removal.
+
+\noindent\textbf{CSV and timing:} The export contains 16 numeric channels and ten corresponding time columns. Time values are reconstructed from Bluetooth reception times, not hardware timestamps. \texttt{NaN} values must not be interpreted as zero.
+
+\subsection{Projektdokumentation und Hinweise}
+\label{app:voyager2_links}
+
+Aktuelle Experimentdateien, Versionshinweise, Lizenz- und Verwendungsinformationen sowie ausführliche Testdokumentation befinden sich im Projekt-Repository:\\
+\url{https://github.com/vidonialex/pocketlab-voyager2-phyphox}.
+
+Die vorliegende Anleitung erläutert die Nutzung der Experimentkonfiguration; sie ersetzt keine unabhängige Kalibrierung oder Messunsicherheitsanalyse.
+
+\noindent\textbf{Urheberrechtshinweis:} \copyright{} 2026 Alexander Vidoni. Hinweise zu Lizenz und Weiterverwendung sind im Projekt-Repository enthalten.
+
+\endgroup
