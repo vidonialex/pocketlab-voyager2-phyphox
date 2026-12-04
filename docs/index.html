@@ -30,12 +30,26 @@
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">Bachelorprojekt Physik · v0.9.7 · Android-Funktionstests bestanden</div>
+  <div class="eyebrow">Bachelorprojekt Physik · v0.9.8 · Android-Abnahme 16/16 bestanden</div>
   <h1>PocketLab Voyager 2 in phyphox</h1>
   <p class="lead">Das PocketLab Voyager 2 über Bluetooth Low Energy mit phyphox verbinden, Messgrößen einzeln oder kombiniert erfassen und die Daten als CSV exportieren. Hier stehen die Experimentdateien und die Installationsanleitungen bereit.</p>
-  <nav aria-label="Seiteninhalt"><a href="#download">Dateidownload</a><a href="#online">Online-QR</a><a href="#offline">Offline-QR</a><a href="#anleitung">Messanleitung</a><a href="#messgroessen">Messgrößen</a><a href="#grenzen">Einschränkungen</a></nav>
+  <nav aria-label="Seiteninhalt"><a href="#download-v098">v0.9.8-Dateien</a><a href="#online-v098">v0.9.8-Online-QR</a><a href="#offline-v098">v0.9.8-Offline-QR</a><a href="#anleitung-v098">v0.9.8-Anleitung</a><a href="#download">Dateidownload</a><a href="#online">Online-QR</a><a href="#offline">Offline-QR</a><a href="#anleitung">Messanleitung</a><a href="#messgroessen">Messgrößen</a><a href="#grenzen">Einschränkungen</a></nav>
 </header>
 <main>
+<div class="notice"><strong>v0.9.8 – lokale Releasevorbereitung.</strong> 16/16 Android-Abnahmetests bestanden, durch den Autor bestätigt. Noch keine öffentliche Releasefreigabe. Der dauerhafte Online-QR-Link wird nach Bereitstellung separat auf Android geprüft.</div>
+<div class="grid">
+<section class="card" id="download-v098"><h2>v0.9.8 herunterladen</h2><p>Die gewünschte Datei auf dem Smartphone speichern und in phyphox importieren.</p>
+<a class="btn" href="experiments/Voyager2_v098_DE.phyphox" download>Deutsch</a><a class="btn secondary" href="experiments/Voyager2_v098_DE_EN.phyphox" download>Deutsch / Englisch</a>
+<p>Die zweisprachige Datei folgt der App-Sprache. Zehn Messgrößen, 16 numerische Kanäle, 26 CSV-Spalten.</p>
+<p><a href="manual/v098/Betriebsanleitung_v098.pdf">Freigegebene Betriebsanleitung (PDF)</a> · <a href="manual/v098/betriebsanleitung_v098.tex">LaTeX-Quelle</a></p></section>
+<section class="card" id="online-v098"><h2>Dauerhafter Online-QR-Code – vorbereitet</h2><img class="qrbig" src="qr/online_v098.png" alt="Vorbereiteter dauerhafter Online-QR-Code v0.9.8" width="250" height="250"><p>Der Code verweist auf die geplante GitHub-Pages-Adresse der zweisprachigen Datei. Die Kontrolle dieses dauerhaften Links folgt nach Veröffentlichungsfreigabe; der bestandene Android-Online-Test verwendete den temporären Testbranch.</p></section>
+<section class="card wide" id="offline-v098"><h2>Deutsch: elf Offline-QR-Codes</h2><p>Das Paket vorab herunterladen oder alle Codes auf einem zweiten Bildschirm öffnen. In phyphox alle elf v0.9.8-Codes scannen; keine Versionen mischen.</p>
+<div class="viewer"><div class="stepinfo" aria-live="polite" id="counter-v098">Code 1 von 11</div><img id="offline-v098-image" class="offline-img" src="qr/offline/v098/QR_01_von_11.png" alt="Offline-QR-Code 1 von 11" width="370" height="370"><div class="controls"><button type="button" id="prev-v098">Zurück</button><button type="button" id="next-v098">Weiter</button></div></div>
+<p><a class="btn secondary" href="downloads/Voyager2_v098_Offline_QR_DE.zip" download>Offline-Paket herunterladen</a></p></section>
+<section class="card wide" id="anleitung-v098"><h2>Messung durchführen</h2><ol><li>Voyager 2 einschalten, Bluetooth aktivieren, Verbindungen mit anderen Sensor-Apps trennen und in phyphox verbinden.</li><li>Messgrößen wählen → oben rechts ▶ starten → START DATA.</li><li>Werte unter Bewegung / Motion und Umgebung / Environment beobachten.</li><li>Auswahlwechsel: STOP DATA → Auswahl anpassen → START DATA.</li><li>Beenden: STOP DATA → ausstehende Benachrichtigungen verarbeiten lassen → phyphox pausieren.</li><li>CSV exportieren; erst danach Messwerte löschen.</li></ol><p>Nach einer Pause ebenfalls zuerst ▶, danach START DATA. Jede Messgröße besitzt eine eigene Zeitspalte; NaN ist kein Nullwert.</p><p><a href="BLUETOOTH_GERAETENAMEN.md">Bluetooth-Gerätenamen und Nummerierung</a> · <a href="manual/v098/Betriebsanleitung_v098.pdf">Vollständige Betriebsanleitung</a></p></section>
+<section class="card wide" id="status-v098"><h2>Abnahme und Grenzen</h2><p>Der Autor bestätigt alle 16 Android-Tests einschließlich englischer Übersetzungen und Absatzabständen, Offline-Import und Online-Import über den Testbranch. Die dauerhafte Pages-Kontrolle bleibt ein gesonderter Veröffentlichungsschritt.</p><p>Die Messlogik ist unverändert. Zeitwerte sind rekonstruiert, keine Gerätezeitstempel. Der IR-Graph zeigt 0–6 m; abweichende Rohwerte bleiben erhalten. Keine unabhängige Kalibrierung, quantitative Genauigkeitsbestimmung oder systematische Langzeitvalidierung.</p><p><a href="releases/v098/ANDROID_ABNAHME.md">Android-Abnahme</a> · <a href="releases/v098/SHA256SUMS.txt">Prüfsummen</a> · <a href="releases/v098/RELEASE_REPORT.md">Releasebericht</a> · <a href="releases/v098/PUBLICATION_PLAN.md">Veröffentlichungsplan</a></p></section>
+</div>
+<details><summary>Archiv: unveränderter Informationsstand und Downloads v0.9.7 / v0.9.6 / v0.9.5</summary>
 <div class="grid">
  <div class="notice wide"><strong>v0.9.7 – Android-Freigabetests abgeschlossen:</strong> Am 21.11.2026 wurden beide aktuellen Sprachdateien erfolgreich importiert, Bedienhinweise beziehungsweise Übersetzungen geprüft und Messungen durchgeführt. Die Wiederaufnahme STOPP → Pause → ▶ → STARTEN und der Import aller <strong>13 aktuellen Offline-QR-Segmente</strong> mit anschließender IR-Messung waren erfolgreich. Online-QR-Live-Prüfung, HTTP-/Pages-Prüfung sowie die weiteren Veröffentlichungsschritte stehen noch aus. Versionstag und GitHub-Release erfolgen separat.</div>
  <section class="card" id="download">
@@ -106,8 +120,9 @@
    <p><strong>Im Veröffentlichungsablauf noch offen:</strong> Online-QR-Live-Prüfung, HTTP-/Pages-Prüfung und die weiteren Veröffentlichungsschritte. Versionstag und GitHub-Release erfolgen separat.</p>
  </section>
 </div>
+</details>
 </main>
-<footer>Unabhängiger experimenteller Prototyp im Rahmen eines Physikstudiums, Version v0.9.7 mit bestandenen Android-Funktionstests. Keine offizielle Integration oder Zusammenarbeit mit den Anbietern von PocketLab und phyphox. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox">Quellrepository und technische Hinweise</a>. Eigene Beiträge: öffentlich verfügbarer Quellcode unter der PolyForm Noncommercial License 1.0.0, keine OSI-konforme Open-Source-Software. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/docs/LIZENZ.md">Lizenz, Bildungs- und Forschungsnutzung, Weitergabe und Zitierung</a>.</footer>
+<footer>Unabhängiger experimenteller Prototyp im Rahmen eines Physikstudiums, Version v0.9.8 mit bestätigter Android-Abnahme; Veröffentlichung noch ausstehend. Keine offizielle Integration oder Zusammenarbeit mit den Anbietern von PocketLab und phyphox. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox">Quellrepository und technische Hinweise</a>. Eigene Beiträge: öffentlich verfügbarer Quellcode unter der PolyForm Noncommercial License 1.0.0, keine OSI-konforme Open-Source-Software. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/docs/LIZENZ.md">Lizenz, Bildungs- und Forschungsnutzung, Weitergabe und Zitierung</a>.</footer>
 </div>
 <script>
 (() => {
@@ -118,6 +133,16 @@ const update=()=>{const nr=String(i).padStart(2,'0');img.src=`qr/offline/v097/QR
 document.getElementById('prev').addEventListener('click',()=>{if(i>1){i--;update();}});
 document.getElementById('next').addEventListener('click',()=>{if(i<N){i++;update();}});
 update();
+})();
+</script>
+
+<script>
+(() => {
+let current=1;const total=11;
+const img=document.getElementById('offline-v098-image'),counter=document.getElementById('counter-v098');
+const update=()=>{const nr=String(current).padStart(2,'0');img.src=`qr/offline/v098/QR_${nr}_von_${total}.png`;img.alt=`Offline-QR-Code ${current} von ${total}`;counter.textContent=`Code ${current} von ${total}`;document.getElementById('prev-v098').disabled=current===1;document.getElementById('next-v098').disabled=current===total;};
+document.getElementById('prev-v098').addEventListener('click',()=>{if(current>1){current--;update();}});
+document.getElementById('next-v098').addEventListener('click',()=>{if(current<total){current++;update();}});update();
 })();
 </script>
 </body>
