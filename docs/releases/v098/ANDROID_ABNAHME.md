@@ -1,28 +1,25 @@
 # Android-Abnahme v0.9.8 – 16/16 bestanden
 
-Stand: 2026-12-04. Quelle: ausdrückliche Rückmeldung des Autors in diesem Auftrag. Der Autor bestätigt die vollständige Android-Abnahme beider finalen Experimentdateien einschließlich englischer Übersetzungszuordnung, Absatzabständen und Online-QR-Import. Codex hat diese Hardwaretests nicht selbst durchgeführt.
-
-Gerät/Android-Version: ______ · phyphox-Version: ______ · Voyager-Gerätename: ______
-Datum/Prüfer: ______ · Datei-SHA256 gemäß release_manifest_v098.json: ______
+Dokumentationsstand: 04.12.2026. Der Autor hat die 16 praktischen Prüfpunkte für beide finalen Experimentdateien als bestanden bestätigt. Die zusätzliche Kontrolle des endgültigen GitHub-Pages-QR-Codes einschließlich Bluetooth-Messung ist unter P01 dokumentiert. Die Hardwaretests wurden nicht durch Codex ausgeführt. Telefonmodell, Android-/phyphox-Versionen und tatsächliches Testdatum wurden nicht gesondert festgehalten.
 
 | Nr. | Praktischer Test | Ergebnis | Beobachtung/Nachweis |
 |---|---|---|---|
-| 1 | Beide v0.9.8-Dateien direkt in phyphox importieren | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 2 | Alle vier Tabs auf Deutsch visuell prüfen | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 3 | DE/EN-Version auf Englisch visuell prüfen | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 4 | Absatzabstände und alle ausklappbaren Hilfen prüfen | bestanden | Autor bestätigt finale englische Übersetzungen und Absatzabstände nach beiden Korrekturen. |
-| 5 | Copyright: Position, Zentrierung, Schriftgröße, Zeilenumbruch | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 6 | Bluetooth-Verbindung mit passend benanntem Voyager 2 | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 7 | Startreihenfolge ▶ → Messdaten STARTEN | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 8 | Bewegung und Umgebung messen, einschließlich Sonde, Licht und IR | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 9 | Sensorauswahl bei laufender phyphox-Aufzeichnung wechseln | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 10 | STOP DATA → ausstehende Benachrichtigungen verarbeiten → phyphox pausieren | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 11 | Nach Pause mit ▶ → START DATA fortsetzen | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 12 | Nach Bluetooth-Unterbrechung wiederverbinden | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 13 | CSV: 26 Spalten, DE/EN-Bezeichnungen, Einheiten, unveränderte Messwerte | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 14 | Diagnoseanzeigen einschließlich wartender/verworfener Benachrichtigungen | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 15 | Alle 11 neuen Offline-Codes importieren, anschließend messen | bestanden | Autor bestätigt abgeschlossene finale v0.9.8-Abnahme. |
-| 16 | Online-QR-Import über temporären HTTPS-Testbranch und anschließende Messung | bestanden | Autor bestätigt Online-QR-Import des unveränderten DE/EN-Finalstands über test-v098-online-qr. |
+| 1 | Beide v0.9.8-Dateien direkt in phyphox importieren | bestanden | — |
+| 2 | Alle vier Tabs auf Deutsch visuell prüfen | bestanden | — |
+| 3 | DE/EN-Version auf Englisch visuell prüfen | bestanden | — |
+| 4 | Absatzabstände und alle ausklappbaren Hilfen prüfen | bestanden | Übersetzungen und Absatzabstände nach den beiden Korrekturen geprüft. |
+| 5 | Copyright: Position, Zentrierung, Schriftgröße, Zeilenumbruch | bestanden | — |
+| 6 | Bluetooth-Verbindung mit passend benanntem Voyager 2 | bestanden | — |
+| 7 | Startreihenfolge ▶ → Messdaten STARTEN | bestanden | — |
+| 8 | Bewegung und Umgebung messen, einschließlich Sonde, Licht und IR | bestanden | — |
+| 9 | Sensorauswahl bei laufender phyphox-Aufzeichnung wechseln | bestanden | — |
+| 10 | STOP DATA → ausstehende Benachrichtigungen verarbeiten → phyphox pausieren | bestanden | — |
+| 11 | Nach Pause mit ▶ → START DATA fortsetzen | bestanden | — |
+| 12 | Nach Bluetooth-Unterbrechung wiederverbinden | bestanden | — |
+| 13 | CSV: 26 Spalten, DE/EN-Bezeichnungen, Einheiten, unveränderte Messwerte | bestanden | — |
+| 14 | Diagnoseanzeigen einschließlich wartender/verworfener Benachrichtigungen | bestanden | — |
+| 15 | Alle 11 neuen Offline-Codes importieren, anschließend messen | bestanden | — |
+| 16 | Online-QR-Import über temporären HTTPS-Testbranch und anschließende Messung | bestanden | Temporärer Online-Import und anschließende Messung bestätigt. |
 
 
 ## Identität der freigegebenen Dateien
@@ -44,6 +41,4 @@ Die ursprüngliche 16/16-Abnahme umfasst den temporären Raw-GitHub-Online-Impor
 
 Endgültige Adresse: `https://vidonialex.github.io/pocketlab-voyager2-phyphox/experiments/Voyager2_v098_DE_EN.phyphox`.
 
-Die Datei wurde mit SHA256 `8ef478ea6661fcac9cda4482a926108b73bcd94fabbd8c67f349cde7ccd14695` bereitgestellt; der endgültige QR-Code mit SHA256 `d21fcb9bc83102e1a79080370d871be0dfaa750b57c2d46c15bf3bd8e3d7c8b0`. Diese Dateien bleiben bei der vollständigen Veröffentlichung unverändert. Quelle der Hardwareergebnisse ist die ausdrückliche Autor-Rückmeldung; Codex führt die ergänzenden statischen und HTTPS-Integritätsprüfungen durch.
-
-Die genauen Telefon-, Android- und phyphox-Versionen sowie das tatsächliche Ausführungsdatum wurden nicht zusätzlich mitgeteilt; die Felder bleiben offen. 2026-12-04 ist der Dokumentationsstand.
+Die veröffentlichte DE/EN-Datei besitzt die SHA-256-Prüfsumme `8ef478ea6661fcac9cda4482a926108b73bcd94fabbd8c67f349cde7ccd14695`, der endgültige QR-Code `d21fcb9bc83102e1a79080370d871be0dfaa750b57c2d46c15bf3bd8e3d7c8b0`. Die statischen und HTTPS-Integritätsprüfungen sind im Releasebericht dokumentiert.
