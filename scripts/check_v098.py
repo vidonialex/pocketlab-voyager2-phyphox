@@ -2,6 +2,7 @@
 """Static candidate acceptance; no Android or hardware test is implied."""
 from pathlib import Path
 from copy import deepcopy
+import argparse
 import hashlib, json, re, io, zipfile, zlib
 import xml.etree.ElementTree as ET
 from check_release import canonical, check_experiment, main as check_frozen
@@ -27,6 +28,12 @@ def technical_views(root):
     return canonical(views)
 
 def main():
+    parser = argparse.ArgumentParser(description='Prüft die v0.9.8-Artefakte und ihre Referenztexte.')
+    parser.add_argument(
+        '--post-release-docs', action='store_true',
+        help='Erlaubt redaktionell fortgeführte Dokumentation; historische Release-Hashes bleiben unverändert.'
+    )
+    args = parser.parse_args()
     check_frozen()
     manifest=json.loads((BASE/'release_manifest_v098.json').read_text(encoding='utf-8'))
     assert manifest['version']=='v0.9.8'
@@ -50,9 +57,29 @@ def main():
     assert permanent['qr_sha256']==manifest['hashes']['docs/qr/online_v098.png']
     assert permanent['bluetooth_measurement']=='passed'
     assert manifest['online_qr_url']==manifest['intended_site']+'experiments/Voyager2_v098_DE_EN.phyphox'
-    for path,digest in manifest['hashes'].items(): assert sha(BASE/path)==digest,path
+    # Manifest und SHA256SUMS dokumentieren den unveränderlichen Release-Tag v0.9.8.
+    # Auf main können ausschließlich die unten benannten Dokumentation/Prüfreferenz-Dateien
+    # abweichen. Die eigentlichen Experiment-, QR-, ZIP- und Manual-Artefakte bleiben
+    # immer bytegenau gegen den veröffentlichten Stand geprüft.
+    editorial_paths = {
+        'README.md',
+        'docs/index.html',
+        'docs/BLUETOOTH_GERAETENAMEN.md',
+        'docs/IR_RANGEFINDER_057.md',
+        'docs/LIZENZ.md',
+        'docs/releases/v098/ANDROID_ABNAHME.md',
+        'docs/releases/v098/PUBLICATION_PLAN.md',
+        'docs/releases/v098/RELEASE_REPORT.md',
+        'scripts/check_v098.py',
+        'scripts/check_v098_help_translations.py',
+        'scripts/fixtures/v098/approved_request.txt',
+    }
+    for path, digest in manifest['hashes'].items():
+        if args.post_release_docs and path in editorial_paths:
+            continue
+        assert sha(BASE/path) == digest, path
     roots=[]
-    approved=(FIXTURES/'approved_request.txt').read_text(encoding='utf-8')
+    approved=(FIXTURES/'approved_texts.md').read_text(encoding='utf-8')
     for lang in ('DE','DE_EN'):
         name=f'Voyager2_v098_{lang}.phyphox'
         old=ET.parse(FIXTURES/'baseline'/name).getroot()
@@ -149,6 +176,6 @@ def main():
     for ref in parser.refs:
         url=urlsplit(ref)
         if not url.scheme and url.path:assert (BASE/'docs'/unquote(url.path)).is_file(),ref
-    print(f'PASS v0.9.8: 1024 combinations/language; 10 selections, 16 channels, 26 ordered bilingual CSV labels; all measurement XML and UI technical properties unchanged; approved DE/EN help paragraphs, translations, copyright, SHA256 and ZIP CRC32; {count} offline QR segments. Android: 16/16 author-confirmed; permanent Pages QR/Bluetooth test author-confirmed.')
+    print(('PASS v0.9.8 (post-release docs): ' if args.post_release_docs else 'PASS v0.9.8: ') + f'1024 combinations/language; 10 selections, 16 channels, 26 ordered bilingual CSV labels; all measurement XML and UI technical properties unchanged; approved DE/EN help paragraphs, translations, copyright, SHA256 and ZIP CRC32; {count} offline QR segments. Android: 16/16 author-confirmed; permanent Pages QR/Bluetooth test author-confirmed.')
 
 if __name__=='__main__':main()

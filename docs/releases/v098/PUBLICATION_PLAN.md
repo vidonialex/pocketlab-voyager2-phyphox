@@ -1,4 +1,6 @@
-# Veröffentlichungsablauf v0.9.8
+# Veröffentlichungsablauf v0.9.8 (historischer Plan)
+
+**Archivierter Planungsstand:** Die Veröffentlichung erfolgte am 04.12.2026. Der Tag `v0.9.8` und die sechs Release-Assets sind veröffentlicht; die folgenden Schritte dokumentieren die zuvor festgelegte Reihenfolge und sind keine offenen Aufgaben.
 
 Die vollständige Veröffentlichung ist durch den Autor ausdrücklich freigegeben. Die Android-Abnahme ist mit 16/16 Tests abgeschlossen; auch die zusätzliche Kontrolle P01 des endgültigen Pages-QR-Codes mit Bluetooth-Messung ist durch den Autor bestätigt bestanden.
 

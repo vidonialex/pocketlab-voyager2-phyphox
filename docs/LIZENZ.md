@@ -30,17 +30,4 @@ PocketLab, Voyager 2 und phyphox sind Namen der jeweiligen Rechteinhaber. Das Pr
 
 ## Wissenschaftliche Zitierung
 
-Eine Zitierung wird empfohlen, ist aber keine zusätzliche Lizenzbedingung. [CITATION.cff](../CITATION.cff) enthält Alexander Vidoni, den Projekttitel, die Repository-Adresse und die zuletzt veröffentlichte Version v0.9.7 vom 21.11.2026. Diese bibliografischen Angaben erklären den damaligen Releaseinhalt nicht rückwirkend zu einem geänderten Lizenzstand.
-
-## Vorbereiteter Copyright-Hinweis für die nächste Experimentversion
-
-Die veröffentlichten v0.9.7-Experimente bleiben unverändert. In einer gesondert versionierten Folgefassung soll am unteren Ende der vorhandenen Sensorauswahl lediglich ein zusätzliches `info`-Element erscheinen, ohne neuen Reiter und ohne Änderung der BLE-/Messlogik:
-
-- Deutsch: `© 2026 Alexander Vidoni · Projekt/Lizenz: github.com/vidonialex/pocketlab-voyager2-phyphox`
-- Englisch: `© 2026 Alexander Vidoni · Project/license: github.com/vidonialex/pocketlab-voyager2-phyphox`
-
-Dazu sind künftig neue versionierte DE- und DE/EN-Dateien unter `docs/experiments/` anzulegen, ausgehend von `Voyager2_v097_DE.phyphox` und `Voyager2_v097_DE_EN.phyphox`. Der deutsche Text gehört in das zusätzliche sichtbare `info`-Element, der englische in die zugehörige Übersetzungszuordnung der zweisprachigen Datei. Dieser Anzeigehinweis ergänzt die Benutzeroberfläche; die verbindliche Weitergaberegel bleibt die aus LICENSE und NOTICE, ohne besondere UI-Erhaltungspflicht.
-
-Durch jede XML-Änderung ändern sich die Experiment-SHA256-Werte. Für die neue Version müssen Offline-QR-Segmente, deren CRC32 und vollständige Rekonstruktion, das Offline-ZIP einschließlich seiner enthaltenen Dateien sowie alle zugehörigen SHA256-Werte neu erzeugt beziehungsweise geprüft werden. Die Segmentzahl ergibt sich aus den tatsächlichen neuen Daten; 13 Segmente werden nicht vorausgesetzt. Bei neuer versionierter Downloadadresse ist ein eigener Online-QR-Code zu erzeugen und sein Ziel zu prüfen. Manifest, Downloadlinks und Releasechecks sind gezielt auf die Folgeversion anzupassen; neue Quellstandsarchive erhalten eigene Prüfsummen und müssen LICENSE und NOTICE mitführen. Alte Pfade und Pakete werden nicht ersetzt.
-
-Vor Freigabe der Folgeversion sind XML, beide Sprachen, unveränderte Messlogik und CSV-Struktur sowie Direkt- und QR-Import auf Android erneut zu prüfen. Diese Umsetzung und alle Regenerationen sind hier nur beschrieben, nicht durchgeführt.
+Eine wissenschaftliche Zitierung wird empfohlen, ist jedoch keine zusätzliche Lizenzbedingung. [CITATION.cff](../CITATION.cff) enthält den Projekttitel, den Autor, die Repository-Adresse und die Veröffentlichungsdaten von v0.9.8 (04.12.2026).

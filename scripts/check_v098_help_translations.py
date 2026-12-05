@@ -191,7 +191,7 @@ def mutation_checks(root,request):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--experiment',type=Path,default=BASE/'docs/experiments/Voyager2_v098_DE_EN.phyphox');parser.add_argument('--approved',type=Path,default=BASE/'scripts/fixtures/v098/approved_request.txt')
+    parser=argparse.ArgumentParser();parser.add_argument('--experiment',type=Path,default=BASE/'docs/experiments/Voyager2_v098_DE_EN.phyphox');parser.add_argument('--approved',type=Path,default=BASE/'scripts/fixtures/v098/approved_texts.md')
     args=parser.parse_args();root=ET.parse(args.experiment).getroot();request=args.approved.read_text(encoding='utf-8-sig')
     count=check(root,request);mutation_checks(root,request)
     print(f'PASS: {count} approved DE/EN help paragraphs in 4 tabs; lookup and spacing after Java trim: 80 protected prefixes + 9 scoped spacers; no gaps added to non-help labels; locale checks and 14 negative controls passed. Android optical comparison author-confirmed; permanent Pages test author-confirmed.')

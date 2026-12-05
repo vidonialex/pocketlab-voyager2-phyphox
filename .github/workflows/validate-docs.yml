@@ -1,0 +1,36 @@
+name: Dokumentation und Releasechecks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python-Pruefungen und historischer Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aktuellen PR-Stand auschecken
+        uses: actions/checkout@v4
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Historischen Release-Stand auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: v0.9.8
+          path: historical-v098
+      - name: Statische historische Releasepruefung
+        run: python historical-v098/scripts/check_v098.py
+      - name: Aktuelle Dokumentation und freigegebene Artefakte pruefen
+        run: python scripts/check_v098.py --post-release-docs
+      - name: Hilfe- und Uebersetzungspruefung
+        run: python scripts/check_v098_help_translations.py
+      - name: Abhaengigkeiten fuer QR-Decodierung installieren
+        run: python -m pip install pillow zxing-cpp
+      - name: QR-Codes decodieren und pruefen
+        run: python scripts/check_v098_qr.py

@@ -1,8 +1,8 @@
 # PocketLab Voyager 2 – Integration in phyphox
 
-**Version v0.9.8 – veröffentlicht am 04.12.2026.** Der Autor bestätigt 16/16 Android-Abnahmetests sowie den zusätzlichen erfolgreichen Import des endgültigen GitHub-Pages-Online-QR-Codes mit Bluetooth-Messung.
+**Version v0.9.8 – veröffentlicht am 04.12.2026.**
 
-Eine unabhängige Implementierung von Alexander Vidoni im Rahmen einer Bachelorarbeit in Physik. Ein PocketLab Voyager 2 wird über Bluetooth Low Energy direkt mit phyphox verbunden. Zehn auswählbare Messgrößen liefern 16 numerische Kanäle und zehn Zeitspalten im CSV-Export.
+Das Projekt wurde von Alexander Vidoni im Rahmen einer Bachelorarbeit in Physik entwickelt. Es ermöglicht die direkte Verbindung des PocketLab Voyager 2 mit phyphox über Bluetooth Low Energy. Zehn auswählbare Messgruppen umfassen insgesamt 16 numerische Messkanäle und zehn zugehörige Zeitspalten im CSV-Export.
 
 Projektseite: https://vidonialex.github.io/pocketlab-voyager2-phyphox/
 
@@ -14,9 +14,9 @@ Projektseite: https://vidonialex.github.io/pocketlab-voyager2-phyphox/
 | Direkter Import | Deutsch/Englisch | [Voyager2_v098_DE_EN.phyphox](docs/experiments/Voyager2_v098_DE_EN.phyphox) |
 | Offline-QR-Import, elf Codes | Deutsch | [Offline-Paket](docs/downloads/Voyager2_v098_Offline_QR_DE.zip) |
 | Dauerhafter Online-QR-Code | Deutsch/Englisch | [Online-PNG](docs/qr/online_v098.png) |
-| Freigegebene Betriebsanleitung | Deutsch, mit englischer Kurzreferenz | [PDF](docs/manual/v098/Betriebsanleitung_v098.pdf) · [LaTeX-Quelle](docs/manual/v098/betriebsanleitung_v098.tex) |
+| Betriebsanleitung | Deutsch, mit englischer Kurzreferenz | [PDF](docs/manual/v098/Betriebsanleitung_v098.pdf) · [LaTeX-Quelle](docs/manual/v098/betriebsanleitung_v098.tex) |
 
-Der Online-Code verweist auf die endgültige Pages-Adresse der DE/EN-Datei. Der Autor hat diesen Code auf Android erfolgreich importiert und mit einer Bluetooth-Messung geprüft. [GitHub-Release v0.9.8](https://github.com/vidonialex/pocketlab-voyager2-phyphox/releases/tag/v0.9.8).
+Der Online-QR-Code verweist auf die endgültige GitHub-Pages-Adresse der zweisprachigen Experimentdatei. [GitHub-Release v0.9.8](https://github.com/vidonialex/pocketlab-voyager2-phyphox/releases/tag/v0.9.8).
 
 ## Import und Messung
 
@@ -28,29 +28,29 @@ Benötigt werden Voyager 2, ein Android-Smartphone mit Bluetooth und phyphox. Di
 4. Werte und Diagramme unter „Bewegung / Motion“ und „Umgebung / Environment“ beobachten.
 5. Zum Auswahlwechsel: STOP DATA → Auswahl anpassen → START DATA. Die phyphox-Aufzeichnung kann weiterlaufen.
 6. Zum Beenden: STOP DATA → gegebenenfalls ausstehende Benachrichtigungen verarbeiten lassen → phyphox pausieren.
-7. Über ⋮ → Daten exportieren → CSV speichern oder teilen. Erst nach erfolgreichem Export löschen.
+7. Über ⋮ → Daten exportieren → CSV speichern oder teilen. Das Papierkorb-Symbol erst nach erfolgreichem Export verwenden.
 
-Die vier Tabs enthalten ausklappbare Hilfen. Nach einer Pause gilt erneut ▶ → START DATA. Die deutsche und englische Formatierung einschließlich der beiden korrigierten Übersetzungs-/Abstandsprobleme ist laut Autor auf Android abgenommen.
+Alle vier Ansichten enthalten ausklappbare Hilfen. Nach einer Pause muss zuerst die phyphox-Aufzeichnung und anschließend die Messdatenübertragung wieder gestartet werden.
 
 ## Messgrößen und Grenzen
 
 Beschleunigung (m/s²), Winkelgeschwindigkeit (rad/s) und Magnetfeld (µT) besitzen je drei Komponenten. Temperatursonde, interne Temperatur und Hitzeindex werden in °C, Luftdruck in hPa, relative Luftfeuchtigkeit in %, Beleuchtungsstärke in lx und IR-Entfernung in m angezeigt. Luftdruck wird als Pa exportiert.
 
-Zeitwerte werden aus Bluetooth-Empfangszeiten mit 0,05 s Rekonstruktionsintervall berechnet; es sind keine Gerätezeitstempel. NaN ist kein Nullwert. Jede Messgröße hat eine eigene Zeitspalte; gemeinsame CSV-Zeilennummern sind kein Nachweis gleichzeitiger Erfassung.
+Die Zeitstempel werden aus Bluetooth-Empfangszeitpunkten mit einem angenommenen konstanten Rekonstruktionsintervall von 0,05 s berechnet; es sind keine geräteinternen Erfassungszeitstempel. NaN ist kein Nullwert. Jede Messgruppe besitzt eine eigene Zeitspalte; gemeinsame CSV-Zeilennummern belegen keine gleichzeitige Erfassung.
 
-Der IR-Graph zeigt 0–6 m. Negative Werte und Werte um 8,191 m bleiben unverändert erhalten; ihre Bedeutung ist ungeklärt. Der Initialisierungsfilter betrifft weiterhin nur die bisherigen sechs Umgebungsgrößen. Bis zu acht BLE-Benachrichtigungen werden je Analysezyklus verarbeitet; weitere bleiben gepuffert. Verwerfungszähler messen softwareseitige Verwerfungen, keine Funkverluste.
+Der IR-Graph zeigt 0–6 m. Negative Werte und Werte um 8,191 m bleiben unverändert erhalten; ihre Bedeutung ist ungeklärt. Der Initialisierungsfilter betrifft sechs Umgebungsgrößen. Bis zu acht BLE-Benachrichtigungen werden je Analysezyklus verarbeitet; weitere bleiben gepuffert. Verwerfungszähler messen softwareseitige Verwerfungen, keine Funkverluste.
 
-Keine unabhängige Kalibrierung oder quantitative Messgenauigkeitsbestimmung. Empfangspuffer können bei Überlast wachsen; Messwertpuffer halten höchstens 12.000 Werte je Kanal. Systematische Langzeit-, Geräte- und Betriebssystemprüfungen stehen aus. Funktionstests sind keine metrologische Validierung.
+Eine unabhängige Kalibrierung und quantitative Bestimmung der Messgenauigkeit wurden nicht durchgeführt. Bei Überlast können die Empfangspuffer wachsen; die Messwertcontainer speichern höchstens 12.000 Werte je Kanal. Die Langzeitstabilität und die Kompatibilität außerhalb der getesteten Android-Konfiguration wurden nicht systematisch untersucht.
 
 ## Abnahme und Prüfsummen
 
-- [Android-Abnahme: 16/16 bestanden](docs/releases/v098/ANDROID_ABNAHME.md), durch den Autor bestätigt; temporärer und endgültiger Online-Import einschließlich Bluetooth-Messung bestanden.
+- [Android-Abnahme: 16/16 bestanden](docs/releases/v098/ANDROID_ABNAHME.md); temporärer und endgültiger Online-Import einschließlich Bluetooth-Messung bestanden.
 - [Versionsmanifest](release_manifest_v098.json) und [SHA256SUMS](docs/releases/v098/SHA256SUMS.txt).
 - [Releasebericht](docs/releases/v098/RELEASE_REPORT.md), [Releasehinweise](docs/releases/v098/RELEASE_NOTES.md) und [Veröffentlichungsplan](docs/releases/v098/PUBLICATION_PLAN.md).
 
-Statische Prüfungen mit Python: `python scripts/check_v098.py` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Ältere Prüfungen bleiben in `scripts/check_release.py` erhalten und werden vom v0.9.8-Prüfer mit ausgeführt. Diese Skripte ersetzen keine Smartphone-Tests.
+Statische Prüfungen für den aktuellen Dokumentationsstand: `python scripts/check_v098.py --post-release-docs` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Die historischen SHA-256-Werte und der vollständige Release-Prüflauf ohne Zusatzoption beziehen sich auf den unveränderten Tag `v0.9.8`. Die Skripte ersetzen keine Smartphone-Tests.
 
-## Unveränderte frühere Versionen
+## Frühere Versionen
 
 | Version | Deutsch | Deutsch/Englisch | Offline-Paket | Online-QR |
 |---|---|---|---|---|
@@ -66,6 +66,6 @@ Die eigenen Beiträge von Alexander Vidoni werden unter der **[PolyForm Noncomme
 
 Bei Weitergabe müssen der Lizenztext oder seine URL sowie der verpflichtende Copyright-Hinweis aus **[NOTICE](NOTICE)** mitgegeben und erhalten bleiben. Eine öffentliche Nennung bei jeder Nutzung oder eine besondere UI-Erhaltungspflicht wird nicht zusätzlich verlangt. Für kommerzielle Nutzungen außerhalb der erlaubten Zwecke ist eine gesonderte Berechtigung der jeweiligen Rechteinhaber erforderlich; Alexander Vidoni kann seine eigenen Beiträge separat kommerziell lizenzieren. Rechte an Beiträgen Dritter werden dadurch nicht eingeräumt.
 
-Weitere Erläuterungen zu [Lizenzumfang, Herkunft und künftigen Beiträgen](docs/LIZENZ.md) sowie die [Zitiermetadaten](CITATION.cff) sind im Repository enthalten. Wissenschaftliche Zitierung wird empfohlen, ist keine zusätzliche Lizenzbedingung. Die Zitiermetadaten beschreiben v0.9.8 vom 04.12.2026. Bestehende frühere Releases, Experimente und QR-Pakete bleiben unverändert.
+Weitere Erläuterungen zu [Lizenzumfang, Herkunft und künftigen Beiträgen](docs/LIZENZ.md) sowie die [Zitiermetadaten](CITATION.cff) sind im Repository enthalten. Wissenschaftliche Zitierung wird empfohlen, ist keine zusätzliche Lizenzbedingung. Die Zitiermetadaten beschreiben v0.9.8 vom 04.12.2026.
 
 PocketLab, Voyager 2 und phyphox sind Produkt- beziehungsweise Projektnamen der jeweiligen Rechteinhaber. Das Projekt ist unabhängig; es besteht keine offizielle Verbindung oder behauptete Zusammenarbeit mit PocketLab oder phyphox.
