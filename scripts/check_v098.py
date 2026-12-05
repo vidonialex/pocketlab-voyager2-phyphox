@@ -52,7 +52,7 @@ def main():
     assert manifest['online_qr_url']==manifest['intended_site']+'experiments/Voyager2_v098_DE_EN.phyphox'
     for path,digest in manifest['hashes'].items(): assert sha(BASE/path)==digest,path
     roots=[]
-    approved=(FIXTURES/'approved_request.txt').read_text(encoding='utf-8')
+    approved=(FIXTURES/'approved_texts.md').read_text(encoding='utf-8')
     for lang in ('DE','DE_EN'):
         name=f'Voyager2_v098_{lang}.phyphox'
         old=ET.parse(FIXTURES/'baseline'/name).getroot()
