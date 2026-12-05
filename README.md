@@ -48,7 +48,7 @@ Eine unabhängige Kalibrierung und quantitative Bestimmung der Messgenauigkeit w
 - [Versionsmanifest](release_manifest_v098.json) und [SHA256SUMS](docs/releases/v098/SHA256SUMS.txt).
 - [Releasebericht](docs/releases/v098/RELEASE_REPORT.md), [Releasehinweise](docs/releases/v098/RELEASE_NOTES.md) und [Veröffentlichungsplan](docs/releases/v098/PUBLICATION_PLAN.md).
 
-Statische Prüfungen mit Python: `python scripts/check_v098.py` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Ältere Prüfungen bleiben in `scripts/check_release.py` erhalten und werden vom v0.9.8-Prüfer mit ausgeführt. Diese Skripte ersetzen keine Smartphone-Tests.
+Statische Prüfungen für den aktuellen Dokumentationsstand: `python scripts/check_v098.py --post-release-docs` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Die historischen SHA-256-Werte und der vollständige Release-Prüflauf ohne Zusatzoption beziehen sich auf den unveränderten Tag `v0.9.8`. Die Skripte ersetzen keine Smartphone-Tests.
 
 ## Frühere Versionen
 
