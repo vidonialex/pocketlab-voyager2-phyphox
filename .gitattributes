@@ -13,3 +13,6 @@
 /docs/qr/offline/v098/*.png -text
 /docs/qr/online_v098.png -text
 /docs/downloads/Voyager2_v098_Offline_QR_DE.zip -text
+
+# Exclude GitHub configuration from source archives.
+/.github export-ignore

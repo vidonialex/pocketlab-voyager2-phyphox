@@ -31,17 +31,10 @@
     .container { max-width: 1080px; margin: auto; padding: 0 24px; }
     header { border-bottom: 1px solid var(--border); }
     .hero { padding: 62px 0 40px; }
-    .eyebrow { margin: 0 0 14px; color: var(--accent-strong); font-size: .84rem; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
     h1 { max-width: 820px; margin: 0 0 18px; font-size: clamp(2.2rem, 5vw, 3.65rem); line-height: 1.13; letter-spacing: -.035em; }
     h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 2.8vw, 1.85rem); line-height: 1.25; letter-spacing: -.018em; }
     h3 { margin: 0 0 12px; font-size: 1.14rem; }
     p { margin: 0 0 16px; }
-    .lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
-    .facts { display: flex; gap: 12px; margin: 26px 0 18px; flex-wrap: wrap; }
-    .fact { min-width: 152px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-    .fact strong { display: block; font-size: 1.48rem; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
-    .fact span { display: block; margin-top: 5px; font-size: .9rem; color: var(--muted); }
-    .release-note { color: var(--muted); font-size: .94rem; max-width: 860px; }
     nav { padding: 17px 0; border-top: 1px solid var(--border); }
     nav .nav-items { display: flex; flex-wrap: wrap; gap: 10px 22px; }
     nav a { color: var(--text); font-size: .93rem; text-decoration: none; }
@@ -72,8 +65,11 @@
     .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
     .steps li { position: relative; min-width: 0; padding: 22px 22px 22px 68px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); counter-increment: step; }
     .steps li::before { content: counter(step); position: absolute; left: 22px; top: 22px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #394d5f; font-size: .89rem; font-weight: 750; }
-    .steps strong { display: block; margin-bottom: 7px; }
-    .steps p { margin: 0; color: var(--muted); }
+    .steps h3 { margin: 0 0 12px; line-height: 1.4; }
+    .steps p { margin: 0 0 12px; color: var(--muted); }
+    .steps p:last-child { margin-bottom: 0; }
+    .steps strong { color: var(--text); }
+    .device-name { margin: 20px 0 0; color: var(--muted); }
     .hint { margin-top: 18px; padding: 15px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; }
     .hint p { margin-bottom: 0; }
     .group-list { margin: 0; padding-left: 20px; }
@@ -103,8 +99,6 @@
       .section { margin-bottom: 42px; }
       .grid, .steps, .doc-links { grid-template-columns: 1fr; }
       .card { padding: 22px; }
-      .facts { gap: 9px; }
-      .fact { flex: 1 1 125px; min-width: 0; }
     }
     @media (max-width: 420px) {
       .container { padding: 0 17px; }
@@ -124,15 +118,7 @@
 <header>
   <div class="container">
     <div class="hero">
-      <p class="eyebrow">Bachelorprojekt Physik · Version v0.9.8</p>
       <h1>PocketLab Voyager 2 in phyphox</h1>
-      <p class="lead">Eine unabhängige Experimentkonfiguration verbindet den PocketLab Voyager 2 über Bluetooth Low Energy direkt mit phyphox. Messgruppen auswählen, Daten auf Android erfassen und als CSV exportieren.</p>
-      <div class="facts" aria-label="Projektumfang">
-        <div class="fact"><strong>10</strong><span>Messgruppen</span></div>
-        <div class="fact"><strong>16</strong><span>numerische Messkanäle</span></div>
-        <div class="fact"><strong>26</strong><span>CSV-Spalten</span></div>
-      </div>
-      <p class="release-note">Veröffentlicht am 04.12.2026. Laut Autor wurden alle 16 Android-Abnahmetests sowie der endgültige Online-QR-Import mit anschließender Bluetooth-Messung bestanden.</p>
     </div>
     <nav aria-label="Seitenübersicht">
       <div class="nav-items">
@@ -151,32 +137,30 @@
 <main id="hauptinhalt" class="container">
   <section class="section" id="downloads" aria-labelledby="download-title">
     <h2 id="download-title">Experimentdateien herunterladen</h2>
-    <p class="section-intro">Für den direkten Import die gewünschte <code>.phyphox</code>-Datei auf dem Android-Smartphone öffnen. Benötigt werden phyphox, aktiviertes Bluetooth und ein PocketLab Voyager 2.</p>
+    <p class="section-intro">Für den direkten Import die gewünschte <code>.phyphox</code>-Datei auf dem Android-Smartphone öffnen.<br>Benötigt werden phyphox, aktiviertes Bluetooth und ein PocketLab Voyager 2.</p>
     <div class="grid">
       <article class="card">
         <p class="version-name">v0.9.8 · Deutsch</p>
         <h3>Deutsche Version</h3>
-        <p>Alle Beschriftungen und Hilfetexte bleiben auf Deutsch.</p>
         <a class="button" href="experiments/Voyager2_v098_DE.phyphox" download>DE-Datei herunterladen</a>
       </article>
       <article class="card">
         <p class="version-name">v0.9.8 · Deutsch/Englisch</p>
         <h3>Zweisprachige Version</h3>
-        <p>Die angezeigte Sprache richtet sich nach der wirksamen phyphox-App-Sprache.</p>
+        <p>Sprache gemäß Smartphone-Einstellung.</p>
         <a class="button" href="experiments/Voyager2_v098_DE_EN.phyphox" download>DE/EN-Datei herunterladen</a>
       </article>
     </div>
-    <p class="link-line">Ausführliche Anleitung: <a href="manual/v098/Betriebsanleitung_v098.pdf">Betriebsanleitung als PDF</a> · <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/releases/tag/v0.9.8">GitHub-Release v0.9.8</a></p>
+    <p class="link-line">Ausführliche Anleitung: <a href="manual/v098/Betriebsanleitung_v098.pdf">Betriebsanleitung als PDF</a></p>
   </section>
 
   <section class="section" id="qr-import" aria-labelledby="qr-title">
     <h2 id="qr-title">Alternativ per QR-Code importieren</h2>
-    <p class="section-intro">Den QR-Scanner im phyphox-Hauptmenü öffnen und die Codes auf einem zweiten Bildschirm oder ausgedruckt anzeigen. Online- und Offline-Import sind unterschiedliche Verfahren.</p>
     <div class="grid">
       <article class="card qr-card" id="online-v098">
         <div class="qr-content">
           <h3>Online-QR-Code · DE/EN</h3>
-          <p>Ein Code genügt. phyphox lädt die zweisprachige Experimentdatei von GitHub Pages; dafür ist eine Internetverbindung erforderlich.</p>
+          <p>Experimentdatei direkt von GitHub. Internetverbindung erforderlich</p>
           <img class="qr-image" src="qr/online_v098.png" alt="Online-QR-Code für den Import der zweisprachigen v0.9.8-Datei" width="270" height="270">
         </div>
         <p class="link-line"><a href="qr/online_v098.png" download>QR-Bild speichern</a> · <a href="experiments/Voyager2_v098_DE_EN.phyphox">Experimentdatei direkt öffnen</a></p>
@@ -184,7 +168,7 @@
       <article class="card qr-card" id="offline-v098">
         <div class="qr-content">
           <h3>Offline-QR-Codes · Deutsch</h3>
-          <p>Alle <strong>11 nummerierten Codes</strong> in Reihenfolge scannen. Der Import benötigt kein Internet. Keine Codes verschiedener Versionen kombinieren.</p>
+          <p>Alle <strong>11 nummerierten Codes</strong> in Reihenfolge scannen. Der Import benötigt kein Internet.</p>
           <div class="qr-viewer" id="viewer-v098" role="region" aria-label="Elf Offline-QR-Codes für v0.9.8" tabindex="0">
             <p class="qr-progress" id="counter-v098" aria-live="polite">Code 1 von 11</p>
             <img class="qr-image" id="offline-v098-image" src="qr/offline/v098/QR_01_von_11.png" alt="Offline-QR-Code 1 von 11" width="340" height="340">
@@ -204,12 +188,33 @@
     <h2 id="messung-title">Messung durchführen</h2>
     <p class="section-intro">Die phyphox-Aufzeichnung und der Bluetooth-Datenstrom werden getrennt gestartet und gestoppt.</p>
     <ol class="steps">
-      <li><strong>Verbinden</strong><p>Voyager 2 einschalten, Bluetooth aktivieren und andere Verbindungen zum Sensor trennen. In phyphox das Gerät auswählen; der Name muss <code>PL Voyager 2</code> enthalten.</p></li>
-      <li><strong>Messgruppen wählen und starten</strong><p>In „Sensorauswahl / Sensor Selection“ die gewünschten Größen aktivieren. <strong>Zuerst ▶ oben rechts</strong> starten, danach „Messdaten STARTEN / START DATA“.</p></li>
-      <li><strong>Messwerte beobachten oder wechseln</strong><p>Unter „Bewegung / Motion“ und „Umgebung / Environment“ messen. Für eine andere Auswahl: <strong>STOP DATA → Auswahl ändern → START DATA</strong>. Die phyphox-Aufzeichnung kann weiterlaufen.</p></li>
-      <li><strong>Beenden und exportieren</strong><p><strong>STOP DATA</strong> betätigen, wartende BLE-Benachrichtigungen gegebenenfalls verarbeiten lassen und dann phyphox pausieren. Über <strong>⋮ → Daten exportieren → CSV</strong> speichern oder teilen.</p></li>
+      <li>
+        <h3>Verbinden</h3>
+        <p>Voyager 2 einschalten, Bluetooth aktivieren und andere Verbindungen zum Sensor trennen.</p>
+        <p>In phyphox das zum physischen Gerät passende Gerät auswählen.</p>
+      </li>
+      <li>
+        <h3>Messgruppen wählen und starten</h3>
+        <p>In „Sensorauswahl / Sensor Selection“ mindestens eine gewünschte Messgröße aktivieren.</p>
+        <p><strong>Zuerst</strong> die phyphox-Aufzeichnung über <strong>▶ oben rechts</strong> starten.</p>
+        <p><strong>Danach „Messdaten STARTEN / START DATA“</strong> betätigen.</p>
+      </li>
+      <li>
+        <h3>Messwerte beobachten oder wechseln</h3>
+        <p>Unter „Bewegung / Motion“ und „Umgebung / Environment“ die Messwerte und Diagramme beobachten.</p>
+        <p>Für eine andere Messgrößenauswahl:</p>
+        <p><strong>Messdaten STOPPEN / STOP DATA → Auswahl ändern → Messdaten STARTEN / START DATA</strong></p>
+        <p>Die phyphox-Aufzeichnung kann währenddessen weiterlaufen.</p>
+      </li>
+      <li>
+        <h3>Beenden und exportieren</h3>
+        <p><strong>Zuerst „Messdaten STOPPEN / STOP DATA“</strong> betätigen. Falls „Wartende BLE-Benachrichtigungen“ noch ausstehende Benachrichtigungen meldet, deren Verarbeitung abwarten; die phyphox-Aufzeichnung bleibt dabei aktiv.</p>
+        <p><strong>Erst danach die phyphox-Aufzeichnung pausieren.</strong></p>
+        <p>Über <strong>⋮ → Daten exportieren → CSV</strong> speichern oder teilen. Erst nach erfolgreichem Export das Experiment verlassen.</p>
+      </li>
     </ol>
-    <div class="hint"><p><strong>Nach einer Pause:</strong> erneut zuerst ▶ und danach START DATA. Das Papierkorb-Symbol löscht Messwerte; erst nach erfolgreichem Export verwenden. <a href="BLUETOOTH_GERAETENAMEN.md">Hinweise zu Gerätenamen und Nummerierung</a>.</p></div>
+    <div class="hint"><p><strong>Nach einer Pause:</strong> erneut zuerst ▶ und danach START DATA. Das Papierkorb-Symbol löscht Messwerte; erst nach erfolgreichem Export verwenden.</p></div>
+    <p class="device-name"><strong>Gerätename und Nummerierung:</strong> Der Bluetooth-Namensfilter lautet <code>PL Voyager 2</code>. Dieser Text muss im Gerätenamen zusammenhängend und mit unveränderter Schreibweise einschließlich der Leerzeichen enthalten sein. Für mehrere Geräte empfiehlt sich eine fortlaufende Kennzeichnung, beispielsweise <code>PL Voyager 2-01</code>; dieselbe Nummer sollte auf dem Gehäuse erkennbar sein. Die Umbenennung erfolgt außerhalb von phyphox über die offizielle PocketLab-Software.</p>
   </section>
 
   <section class="section" id="messgroessen" aria-labelledby="sensor-title">
@@ -249,7 +254,8 @@
       </article>
       <article class="card">
         <h3>IR-Werte und Messgenauigkeit</h3>
-        <p>Das IR-Diagramm zeigt 0–6 m. Negative Werte und Werte um 8,191 m bleiben in Anzeige und Export erhalten; ihre Bedeutung ist ungeklärt.</p>
+        <p>Nach den technischen Herstellerangaben besitzt der IR-Entfernungssensor des Voyager 2 einen Messbereich von 0,001 bis 6,0 m. Werte außerhalb dieses Bereichs sind nicht als gültige Entfernungsmessungen zu interpretieren. Die Diagrammachse ist auf 0 bis 6 m begrenzt. Werte außerhalb dieses Bereichs bleiben in der numerischen Anzeige und im CSV-Export enthalten und werden weder automatisch korrigiert noch entfernt.</p>
+        <p>Die Bedeutung der bei den Untersuchungen beobachteten negativen Werte und Werte um 8,191 m wurde nicht zweifelsfrei geklärt; ein bestimmter Fehlercode ist daher nicht nachgewiesen.</p>
         <p>Eine unabhängige Kalibrierung, quantitative Genauigkeitsbestimmung oder systematische Langzeitprüfung wurde nicht durchgeführt.</p>
       </article>
     </div>

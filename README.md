@@ -8,7 +8,7 @@ Projektseite: https://vidonialex.github.io/pocketlab-voyager2-phyphox/
 
 ## v0.9.8-Dateien und Anleitung
 
-| Zugang | Sprache | Artefakt |
+| Zugang | Sprache | Datei |
 |---|---|---|
 | Direkter Import | Deutsch | [Voyager2_v098_DE.phyphox](docs/experiments/Voyager2_v098_DE.phyphox) |
 | Direkter Import | Deutsch/Englisch | [Voyager2_v098_DE_EN.phyphox](docs/experiments/Voyager2_v098_DE_EN.phyphox) |
@@ -48,7 +48,7 @@ Eine unabhängige Kalibrierung und quantitative Bestimmung der Messgenauigkeit w
 - [Versionsmanifest](release_manifest_v098.json) und [SHA256SUMS](docs/releases/v098/SHA256SUMS.txt).
 - [Releasebericht](docs/releases/v098/RELEASE_REPORT.md), [Releasehinweise](docs/releases/v098/RELEASE_NOTES.md) und [Veröffentlichungsplan](docs/releases/v098/PUBLICATION_PLAN.md).
 
-Statische Prüfungen für den aktuellen Dokumentationsstand: `python scripts/check_v098.py --post-release-docs` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Die historischen SHA-256-Werte und der vollständige Release-Prüflauf ohne Zusatzoption beziehen sich auf den unveränderten Tag `v0.9.8`. Die Skripte ersetzen keine Smartphone-Tests.
+Statische Prüfungen für den aktuellen Dokumentationsstand: `python scripts/check_v098.py --post-release-docs` und `python scripts/check_v098_help_translations.py`. Die QR-Decodierung wird separat mit `python scripts/check_v098_qr.py` geprüft (Pillow und zxing-cpp erforderlich). Die historischen SHA-256-Werte und der vollständige Release-Prüflauf ohne Zusatzoption beziehen sich auf den unveränderten `tag` `v0.9.8`. Die Skripte ersetzen keine Smartphone-Tests.
 
 ## Frühere Versionen
 
@@ -58,7 +58,7 @@ Statische Prüfungen für den aktuellen Dokumentationsstand: `python scripts/che
 | v0.9.6 | [DE](docs/experiments/Voyager2_v096_DE.phyphox) | [DE/EN](docs/experiments/Voyager2_v096_DE_EN.phyphox) | [8 Codes](docs/downloads/Voyager2_v096_Offline_QR_DE.zip) | [PNG](docs/qr/online_v096.png) |
 | v0.9.5 | [DE](docs/experiments/Voyager2_v095_DE.phyphox) | [DE/EN](docs/experiments/Voyager2_v095_DE_EN.phyphox) | [Paket](docs/downloads/Voyager2_v095_Offline_QR_DE.zip) | [PNG](docs/qr/online.png) |
 
-Dateien, QR-Codes, altes `release_manifest.json`, Tags und vorhandene Releases bleiben unverändert. Historische IR-Entwicklung: [Experiment 057](docs/IR_RANGEFINDER_057.md).
+Dateien, QR-Codes, altes `release_manifest.json`, `tags` und vorhandene Releases bleiben unverändert. Historische IR-Entwicklung: [Experiment 057](docs/IR_RANGEFINDER_057.md).
 
 ## Lizenz und Zitierung
 
