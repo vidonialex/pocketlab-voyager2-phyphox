@@ -1,12 +1,12 @@
 # Releasebericht v0.9.8
 
-Veröffentlichungsdatum: 2026-12-04. Die vollständige Veröffentlichung wurde vom Autor ausdrücklich freigegeben. Die 16/16-Android-Abnahme und die zusätzliche P01-Kontrolle des endgültigen Pages-QR-Codes einschließlich Bluetooth-Messung sind laut Autor bestanden. Codex führt die statischen, HTTPS- und Release-Asset-Prüfungen durch; es werden keine eigenen Hardwaretests behauptet.
+Veröffentlichungsdatum: 2026-12-04. Die vollständige Veröffentlichung wurde vom Autor ausdrücklich freigegeben. Die 16/16-Android-Abnahme und die zusätzliche P01-Kontrolle des endgültigen Pages-QR-Codes einschließlich Bluetooth-Messung sind laut Autor bestanden. Die ergänzenden statischen, HTTPS- und Release-Asset-Prüfungen wurden im Rahmen der Veröffentlichung durchgeführt; die Android-Ergebnisse beruhen auf der Bestätigung des Autors.
 
 ## Herkunft und Integration
 
 Freigegebener Releasebestand: `abae7c0c21912309f30d24649e93a3b67a3bdb42`. Basis des Integrationsbranches: `d5b1169237cd50ebeef85a7e69a7efe05a0142a6` (origin/main mit zwei bereits veröffentlichten v0.9.8-Dateien). Kontrollierter Merge ohne Konflikte. Die bereits veröffentlichten Dateien stimmen mit dem freigegebenen Bestand überein. Sämtliche nachstehend gelisteten Downloads bleiben bytegleich zum freigegebenen Commit; keine Regenerierung von Experimenten, QR-Codes, Offline-ZIP oder Anleitung.
 
-Die finale Commit-ID ist der dereferenzierte Tag `v0.9.8^{commit}`. Der Tag wird erst nach bestandenem Pages-/Downloadcheck erstellt. Die vollständige Commit-ID, Tag-Objekt-ID und tatsächlichen Prüfresultate werden im Abschlussbericht nach Veröffentlichung ausgewiesen; eine Selbstreferenz der Commit-ID im eigenen Commit-Inhalt wird vermieden.
+Der veröffentlichte Tag `v0.9.8` verweist auf Commit `17df837827a5cf72ce71ae815a98540d1b248269`. Er wurde nach Abschluss der Pages- und Downloadprüfung erstellt. Die sechs Release-Assets wurden anschließend erneut heruntergeladen und anhand ihrer Prüfsummen kontrolliert.
 
 ## Artefakte und SHA256
 
@@ -39,7 +39,7 @@ Der technische Prüfumfang umfasst beide XML-Dateien, sämtliche 1.024 Sensorkom
 
 Die zwei korrigierten englischen Probleme sind abgeschlossen: passende normalisierte original-Schlüssel für Android sowie geschützte Hilfeumbrüche beziehungsweise neun sichtbarkeitsgebundene Hilfeabstände ohne zusätzliche Abstände an gemeinsam genutzten Diagrammbeschriftungen. Keine Änderung der freigegebenen Formulierungen oder Messlogik.
 
-Vor dem Push müssen sämtliche Tests bestehen. Nach dem Push werden alle Pages-Downloads erneut bytegenau gegen den freigegebenen Bestand und das aktuelle Manifest geprüft. Erst danach folgen Tag und öffentlicher GitHub-Release; anschließend werden die sechs Assets erneut heruntergeladen und gehasht. Exakte Ergebnisse und Abruflisten stehen im Abschlussbericht.
+Die statischen Prüfungen wurden vor der Veröffentlichung abgeschlossen. Danach wurden die öffentlich erreichbaren Downloads mit dem freigegebenen Bestand und dem Versionsmanifest verglichen. Anschließend erfolgten die Erstellung des Tags und die Veröffentlichung des GitHub-Releases mit sechs Assets.
 
 ## Öffentliche Ziele
 
@@ -58,4 +58,4 @@ Die sechs Release-Assets sind die beiden Experimentdateien, das Offline-ZIP, onl
 
 Versionen v0.9.5, v0.9.6 und v0.9.7 einschließlich Artefakten, Prüfsummen, Tags und vorhandenen Releases bleiben unverändert. Lokale Kandidaten-/Extraktionsverzeichnisse und temporäre Arbeitsdateien werden nicht übernommen. Die expliziten Prüffixtures sind Teil der reproduzierbaren Tests. Der temporäre Branch test-v098-online-qr bleibt erhalten.
 
-main.tex, Bachelorarbeit und Inhalt der freigegebenen Anleitung werden nicht verändert. Keine unabhängige Kalibrierung, quantitative Messgenauigkeit oder systematische Langzeitstabilität wird aus der Funktionsabnahme abgeleitet. Die ursprünglichen Hinweise im unverändert übernommenen Offline-ZIP dokumentieren dessen Vorbereitungsstand; der aktuelle Abnahme- und Veröffentlichungsstand steht in Manifest und Android-Abnahmebericht.
+Die Bachelorarbeit und der Inhalt der freigegebenen Betriebsanleitung waren nicht Gegenstand der Änderungen am Releasebestand. Keine unabhängige Kalibrierung, quantitative Messgenauigkeit oder systematische Langzeitstabilität wird aus der Funktionsabnahme abgeleitet. Die ursprünglichen Hinweise im unverändert übernommenen Offline-ZIP dokumentieren dessen Vorbereitungsstand; der aktuelle Abnahme- und Veröffentlichungsstand steht in Manifest und Android-Abnahmebericht.
