@@ -8,13 +8,9 @@ Erfolgreiche Bereiche: IR allein; IR mit Licht; IR mit externer Temperatursonde;
 
 Die Entwicklung verlief von der erfolgreichen offiziellen PocketLab-App über die HCI-Analyse zur ersten isolierten phyphox-Datei, zur Diagnose des fehlenden Pufferverbrauchs, zum erfolgreichen Debug01-Test und schließlich zur getesteten gemeinsamen Auswahl. Der historische Fehlerbefund bleibt unten erhalten. Die damaligen offenen Android-Tests beschreiben den Stand vor diesen erfolgreichen Tests.
 
-## v0.9.7 – finale Android-Freigabetests bestanden
+## v0.9.7 – historische Android-Freigabetests
 
-[Deutsch](experiments/Voyager2_v097_DE.phyphox) · [Deutsch/Englisch](experiments/Voyager2_v097_DE_EN.phyphox). Die Messlogik ist mit dem integrierten Teststand identisch; geändert sind Titel, Metadaten und dokumentarische Texte. Zehn auswählbare Messgrößen ergeben 16 numerische Messkanäle und mit zehn eigenen Zeitspalten 26 CSV-Spalten. Die aktuellen deutschen und zweisprachigen v0.9.7-Dateien aus Commit `88396e544828249942015b697ca2dbde89c628b1` bestanden am 21.11.2026 Import, Bedienhinweise beziehungsweise Übersetzungen und Messung. Die Wiederaufnahme STOPP → Pause → ▶ → STARTEN sowie der Import aller **13 aktuellen Offline-QR-Segmente** mit anschließender IR-Messung waren erfolgreich. Frühere Tests mit zwölf Codes betrafen einen vorherigen Kandidatenstand; sie sind kein noch offener Nachtest des aktuellen Stands. Online-QR-Live-Prüfung, HTTP-/Pages-Prüfung und die weiteren Veröffentlichungsschritte stehen noch aus; Versionstag und GitHub-Release erfolgen separat.
-
-IR bleibt in Metern, mit fester Diagrammachse 0–6 m (angegebener Bereich 0,001–6,0 m). Die Achsgrenze begrenzt keine Daten: negative Werte und Werte um 8,191 m bleiben in Wertanzeige, Puffer und CSV. Ihre Bedeutung ist ungeklärt; keine automatische Filterung, Interpolation oder Nullersetzung. NaN ist „Not a Number“, nicht null und nicht automatisch ein Sensordefekt. Bei unterschiedlich langen Reihen kann es Tabellenpositionen auffüllen; jeweils die eigene Zeitspalte verwenden.
-
-Bluetooth verbinden → Sensoren auswählen → ▶ oben rechts → Messdaten STARTEN (empfohlen). STARTEN vor ▶ funktionierte beim erstmaligen Messstart, nach dem Pausieren und Wiederaufnehmen jedoch nicht zuverlässig. Die Ursache ist nicht abschließend geklärt. Deshalb empfehlen wir immer ▶ → „Messdaten STARTEN“. Sensorwechsel: STOPPEN → neue Auswahl → STARTEN. Beenden: STOPPEN → phyphox pausieren. Export: ⋮ → Daten exportieren → CSV → speichern/teilen.
+Die damaligen v0.9.7-Dateien ([Deutsch](experiments/Voyager2_v097_DE.phyphox) · [Deutsch/Englisch](experiments/Voyager2_v097_DE_EN.phyphox)) übernahmen die im Experiment 057 getestete Messlogik. Am 21.11.2026 wurden Import, Benutzerführung, Messung und die Wiederaufnahme nach einer Pause erfolgreich geprüft. Auch der Import der 13 Offline-QR-Codes mit anschließender IR-Messung gelang. Diese Ergebnisse betreffen ausschließlich v0.9.7; die aktuelle Veröffentlichung v0.9.8 ist in der [README](../README.md) dokumentiert.
 
 ## Paketverarbeitung der Zehnfach-Auswahl
 
@@ -94,7 +90,7 @@ Die Zeitrekonstruktion übernimmt das Verfahren von v0.9.6: Der erste der drei W
 
 Zeit- und Entfernungspuffer enthalten jeweils höchstens 12.000 Werte, bei etwa 20 Hz ungefähr zehn Minuten. Rechtzeitig exportieren. Paketverarbeitung, STOPP-Verhalten, Wiederverbindung, Textdarstellung und tatsächlicher Export müssen noch in phyphox auf Android geprüft werden. Die lokale XML- und Logikprüfung ersetzt diesen Test nicht. Messbereich, Bedeutung der auffälligen Anfangswerte, Messunsicherheit und Langzeitstabilität sind nicht geklärt.
 
-## Noch notwendiger Android-Funktionstest
+## Historischer Android-Testplan (vor der erfolgreichen Freigabe)
 
 - Datei importieren; ausschließlich IR-Test, Start-/Stopptasten, Hinweise, Entfernungseinheit m und Diagramm kontrollieren.
 - Mit ▶ und anschließend START beginnen. Prüfen, ob Daten erst nach START eintreffen und pro passender Notification drei Werte verarbeitet werden; Statusanzeige und CSV prüfen.
@@ -105,6 +101,6 @@ Zeit- und Entfernungspuffer enthalten jeweils höchstens 12.000 Werte, bei etwa 
 Erst nach bestätigtem Android-Funktionstest wird über eine Integration in die gemeinsame Sensorauswahl entschieden. Private HCI-Dateien und Messdaten gehören nicht in dieses Repository.
 
 
-## Ergänzung vom 21.11.2026: Startreihenfolge und Freigabetests
+## Ergänzung vom 21.11.2026: Startreihenfolge
 
-Die aktuellen deutschen und zweisprachigen v0.9.7-Dateien aus Commit `88396e544828249942015b697ca2dbde89c628b1` bestanden am 21.11.2026 Import, Bedienhinweise beziehungsweise Übersetzungen und Messung. Die Wiederaufnahme STOPP → Pause → ▶ → STARTEN sowie der Import aller **13 aktuellen Offline-QR-Segmente** mit anschließender IR-Messung waren erfolgreich. Frühere Tests mit zwölf Codes betrafen einen vorherigen Kandidatenstand; sie sind kein noch offener Nachtest des aktuellen Stands. STARTEN vor ▶ funktionierte beim erstmaligen Messstart, nach dem Pausieren und Wiederaufnehmen jedoch nicht zuverlässig. Die Ursache ist nicht abschließend geklärt. Deshalb empfehlen wir immer ▶ → „Messdaten STARTEN“. Empfohlen bleibt Bluetooth verbinden → Sensoren auswählen → ▶ → Messdaten STARTEN; diese Bedienempfehlung gilt auch beim Wiederaufnehmen nach einer Pause. Ungetestete weitere Alternativabläufe werden daraus nicht abgeleitet. Sensorwechsel und Beenden bleiben wie beschrieben empfohlen. Archivierte Testdateien behalten aus Nachvollziehbarkeitsgründen ihre historischen Texte; die damalige Behauptung, STARTEN benötige eine bereits laufende phyphox-Aufzeichnung, ist überholt. Die finalen Direkt-/Offline-Importtests sind abgeschlossen. Noch offen sind die Online-QR-Live-Prüfung, HTTP-/Pages-Prüfung und die weiteren Veröffentlichungsschritte.
+Bei den späteren Tests erwies sich der Start des BLE-Datenstroms vor dem phyphox-Aufzeichnungsstart nach einer Pause als nicht zuverlässig. Empfohlen wird deshalb die Reihenfolge **▶ → Messdaten STARTEN**. Der historische Testplan oben dokumentiert den früheren Entwicklungsstand und stellt keine noch offene Prüfung der veröffentlichten Version dar.
