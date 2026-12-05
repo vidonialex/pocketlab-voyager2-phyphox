@@ -3,147 +3,354 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Experimentelle Integration des PocketLab Voyager 2 in phyphox: Messgrößen, Installation, QR-Import und technische Einschränkungen.">
-  <title>PocketLab Voyager 2 – Sensorintegration in phyphox</title>
+  <meta name="description" content="PocketLab Voyager 2 mit phyphox verbinden: aktuelle Experimentdateien v0.9.8, Online- und Offline-QR-Import, Messanleitung und technische Hinweise.">
+  <meta name="theme-color" content="#111923">
+  <title>PocketLab Voyager 2 in phyphox – Downloads und Anleitung</title>
   <style>
-    :root {color-scheme:dark;--bg:#10151c;--panel:#1c2631;--panel2:#202e3a;--text:#f2f5f8;--muted:#b9c5d2;--accent:#ff8438;--border:#3b4b5c;--focus:#ffcf76}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
-    a{color:#ffad72} a:hover{text-decoration-thickness:2px} a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-    .wrap{max-width:1100px;margin:auto;padding:32px 22px 65px}
-    header{padding:28px 0 18px;border-bottom:1px solid var(--border)} .eyebrow{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;font-weight:700}
-    h1{font-size:clamp(1.9rem,4.8vw,3.1rem);line-height:1.15;margin:10px 0 12px} h2{font-size:1.35rem;line-height:1.3;margin:0 0 14px} h3{font-size:1.08rem;margin:0 0 10px}
-    p{margin:0 0 13px}.lead{max-width:750px;color:var(--muted);font-size:1.12rem}.note{color:var(--muted);font-size:.9rem}
-    nav{display:flex;gap:20px;flex-wrap:wrap;padding:18px 0 0} nav a{text-decoration:none} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
-    .card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:25px}.wide{grid-column:1/-1}
-    .accent{color:var(--accent)} .btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 17px;background:var(--accent);color:#141414;text-decoration:none;border-radius:10px;font-weight:750;margin:8px 8px 4px 0}.btn.secondary{border:1px solid var(--border);background:var(--panel2);color:var(--text)}
-    ol{padding-left:1.45em;margin-top:10px} li{padding-left:4px;margin-bottom:6px}
-    .qrbig{max-width:250px;width:100%;height:auto;display:block;background:white;padding:8px;border-radius:8px}
-    .qr-row{display:flex;align-items:start;gap:25px;flex-wrap:wrap}.qr-copy{flex:1;min-width:260px}
-    .offline-img{max-width:370px;width:100%;height:auto;display:block;margin:auto;background:white;padding:8px;border-radius:8px}
-    .viewer{max-width:440px;margin:10px auto 0;text-align:center}.stepinfo{margin:6px 0 12px;color:var(--muted)} .controls{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
-    button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 16px;min-width:112px}
-    .notice{border-left:4px solid var(--accent);background:#252b30;padding:13px 18px;border-radius:3px 8px 8px 3px;margin:20px 0}
-    footer{color:var(--muted);font-size:.87rem;margin-top:30px;border-top:1px solid var(--border);padding-top:17px}
-    @media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:20px 16px 50px}.card{padding:20px}}
+    :root {
+      color-scheme: dark;
+      --bg: #111923;
+      --surface: #1b2633;
+      --surface-2: #223141;
+      --border: #3b4e60;
+      --text: #f5f7fa;
+      --muted: #c4d0dc;
+      --accent: #ff9a54;
+      --accent-strong: #ffb27b;
+      --focus: #ffe0ad;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--accent-strong); text-underline-offset: 3px; }
+    a:hover { color: #ffcfad; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, .qr-viewer:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .skip-link { position: absolute; top: -80px; left: 16px; padding: 10px 14px; background: #fff; color: #111923; z-index: 20; }
+    .skip-link:focus { top: 12px; }
+    .container { max-width: 1080px; margin: auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); }
+    .hero { padding: 62px 0 40px; }
+    .eyebrow { margin: 0 0 14px; color: var(--accent-strong); font-size: .84rem; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
+    h1 { max-width: 820px; margin: 0 0 18px; font-size: clamp(2.2rem, 5vw, 3.65rem); line-height: 1.13; letter-spacing: -.035em; }
+    h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 2.8vw, 1.85rem); line-height: 1.25; letter-spacing: -.018em; }
+    h3 { margin: 0 0 12px; font-size: 1.14rem; }
+    p { margin: 0 0 16px; }
+    .lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
+    .facts { display: flex; gap: 12px; margin: 26px 0 18px; flex-wrap: wrap; }
+    .fact { min-width: 152px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    .fact strong { display: block; font-size: 1.48rem; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+    .fact span { display: block; margin-top: 5px; font-size: .9rem; color: var(--muted); }
+    .release-note { color: var(--muted); font-size: .94rem; max-width: 860px; }
+    nav { padding: 17px 0; border-top: 1px solid var(--border); }
+    nav .nav-items { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    nav a { color: var(--text); font-size: .93rem; text-decoration: none; }
+    nav a:hover { color: var(--accent-strong); text-decoration: underline; }
+    main { padding: 38px 0 56px; }
+    .section { margin-bottom: 56px; }
+    .section-intro { max-width: 790px; margin-bottom: 24px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { min-width: 0; padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .card p:last-child { margin-bottom: 0; }
+    .card small, .muted { color: var(--muted); }
+    .version-name { margin-bottom: 6px; font-weight: 650; color: var(--accent-strong); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; margin: 7px 10px 7px 0; padding: 10px 17px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #121b26; text-decoration: none; font-weight: 720; text-align: center; }
+    .button:hover { background: #ffb585; border-color: #ffb585; color: #121b26; }
+    .button.secondary { background: var(--surface-2); color: var(--text); border-color: #536779; }
+    .button.secondary:hover { background: #2b4052; color: #fff; }
+    .link-line { margin-top: 16px; font-size: .95rem; }
+    .qr-card { display: flex; flex-direction: column; }
+    .qr-card .qr-content { flex: 1; }
+    .qr-image { display: block; width: min(100%, 270px); height: auto; margin: 18px auto 16px; padding: 10px; border-radius: 10px; background: #fff; }
+    .qr-viewer { width: min(100%, 390px); margin: 20px auto 14px; text-align: center; }
+    .qr-viewer .qr-image { width: min(100%, 340px); margin: 0 auto; }
+    .qr-progress { margin: 0 0 12px; color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .qr-controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+    button { min-height: 44px; min-width: 108px; padding: 9px 16px; border: 1px solid #72879b; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover:not(:disabled) { background: #34495d; }
+    button:disabled { opacity: .43; cursor: not-allowed; }
+    .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .steps li { position: relative; min-width: 0; padding: 22px 22px 22px 68px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); counter-increment: step; }
+    .steps li::before { content: counter(step); position: absolute; left: 22px; top: 22px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #394d5f; font-size: .89rem; font-weight: 750; }
+    .steps strong { display: block; margin-bottom: 7px; }
+    .steps p { margin: 0; color: var(--muted); }
+    .hint { margin-top: 18px; padding: 15px 20px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 10px 10px 0; }
+    .hint p { margin-bottom: 0; }
+    .group-list { margin: 0; padding-left: 20px; }
+    .group-list li { padding-left: 2px; margin-bottom: 7px; }
+    .group-list li:last-child { margin-bottom: 0; }
+    .technical-note { color: var(--muted); }
+    .doc-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .doc-links a { display: block; padding: 15px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); text-decoration: none; }
+    .doc-links a:hover { border-color: var(--accent); color: var(--accent-strong); }
+    details.archive { margin-top: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    details.archive > summary { padding: 22px 26px; cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+    details.archive[open] > summary { border-bottom: 1px solid var(--border); }
+    .archive-inner { padding: 22px 26px 28px; }
+    .table-scroll { overflow-x: auto; max-width: 100%; }
+    table { border-collapse: collapse; width: 100%; min-width: 670px; text-align: left; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    details.historic-qr { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px; }
+    details.historic-qr > summary { cursor: pointer; font-weight: 650; }
+    .archive-note { color: var(--muted); font-size: .93rem; }
+    footer { border-top: 1px solid var(--border); padding: 25px 0 46px; color: var(--muted); font-size: .9rem; }
+    footer p { max-width: 930px; }
+    @media (max-width: 750px) {
+      .hero { padding: 42px 0 28px; }
+      main { padding-top: 30px; }
+      .section { margin-bottom: 42px; }
+      .grid, .steps, .doc-links { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+      .facts { gap: 9px; }
+      .fact { flex: 1 1 125px; min-width: 0; }
+    }
+    @media (max-width: 420px) {
+      .container { padding: 0 17px; }
+      .hero { padding-top: 32px; }
+      .card, .archive-inner { padding: 19px; }
+      details.archive > summary { padding: 19px; }
+      .steps li { padding: 18px 16px 18px 58px; }
+      .steps li::before { left: 17px; top: 19px; }
+      .button { width: 100%; margin-right: 0; }
+      nav .nav-items { gap: 12px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
 <header>
-  <div class="eyebrow">Bachelorprojekt Physik · v0.9.8</div>
-  <h1>PocketLab Voyager 2 in phyphox</h1>
-  <p class="lead">Das PocketLab Voyager 2 über Bluetooth Low Energy mit phyphox verbinden, Messgrößen einzeln oder kombiniert erfassen und die Daten als CSV exportieren. Hier stehen die Experimentdateien und die Installationsanleitungen bereit.</p>
-  <nav aria-label="Seiteninhalt"><a href="#download-v098">v0.9.8-Dateien</a><a href="#online-v098">Online-QR</a><a href="#offline-v098">Offline-QR</a><a href="#anleitung-v098">Messanleitung</a><a href="#status-v098">Prüfung und Grenzen</a><a href="#historische-versionen">Frühere Versionen</a></nav>
+  <div class="container">
+    <div class="hero">
+      <p class="eyebrow">Bachelorprojekt Physik · Version v0.9.8</p>
+      <h1>PocketLab Voyager 2 in phyphox</h1>
+      <p class="lead">Eine unabhängige Experimentkonfiguration verbindet den PocketLab Voyager 2 über Bluetooth Low Energy direkt mit phyphox. Messgruppen auswählen, Daten auf Android erfassen und als CSV exportieren.</p>
+      <div class="facts" aria-label="Projektumfang">
+        <div class="fact"><strong>10</strong><span>Messgruppen</span></div>
+        <div class="fact"><strong>16</strong><span>numerische Messkanäle</span></div>
+        <div class="fact"><strong>26</strong><span>CSV-Spalten</span></div>
+      </div>
+      <p class="release-note">Veröffentlicht am 04.12.2026. Laut Autor wurden alle 16 Android-Abnahmetests sowie der endgültige Online-QR-Import mit anschließender Bluetooth-Messung bestanden.</p>
+    </div>
+    <nav aria-label="Seitenübersicht">
+      <div class="nav-items">
+        <a href="#downloads">Downloads</a>
+        <a href="#qr-import">QR-Import</a>
+        <a href="#messung">Messung</a>
+        <a href="#messgroessen">Messgrößen</a>
+        <a href="#grenzen">Daten und Grenzen</a>
+        <a href="#dokumentation">Dokumentation</a>
+        <a href="#historische-versionen">Archiv</a>
+      </div>
+    </nav>
+  </div>
 </header>
-<main>
-<div class="notice"><strong>v0.9.8 – veröffentlicht am 04.12.2026.</strong> 16/16 Android-Abnahmetests bestanden, durch den Autor bestätigt. Auch der endgültige Online-QR-Code wurde auf Android erfolgreich importiert und mit einer Bluetooth-Messung geprüft.</div>
-<div class="grid">
-<section class="card" id="download-v098"><h2>v0.9.8 herunterladen</h2><p>Die gewünschte Datei auf dem Smartphone speichern und in phyphox importieren.</p>
-<a class="btn" href="experiments/Voyager2_v098_DE.phyphox" download>Deutsch</a><a class="btn secondary" href="experiments/Voyager2_v098_DE_EN.phyphox" download>Deutsch / Englisch</a>
-<p>Die zweisprachige Datei folgt der App-Sprache. Zehn Messgruppen, 16 numerische Kanäle, 26 CSV-Spalten.</p>
-<p><a href="manual/v098/Betriebsanleitung_v098.pdf">Freigegebene Betriebsanleitung (PDF)</a> · <a href="manual/v098/betriebsanleitung_v098.tex">LaTeX-Quelle</a></p></section>
-<section class="card" id="online-v098"><h2>Dauerhafter Online-QR-Code</h2><img class="qrbig" src="qr/online_v098.png" alt="Online-QR-Code v0.9.8" width="250" height="250"><p>Der Code verweist auf die endgültige GitHub-Pages-Adresse der zweisprachigen Datei. Den QR-Scanner in phyphox öffnen und den Code mit Internetverbindung scannen.</p></section>
-<p><a href="qr/online_v098.png" download>Online-QR-Code herunterladen</a> · <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/releases/tag/v0.9.8">GitHub-Release v0.9.8</a></p>
-<section class="card wide" id="offline-v098"><h2>Deutsch: elf Offline-QR-Codes</h2><p>Das Paket vorab herunterladen oder alle Codes auf einem zweiten Bildschirm öffnen. In phyphox alle elf v0.9.8-Codes scannen; keine Versionen mischen.</p>
-<div class="viewer"><div class="stepinfo" aria-live="polite" id="counter-v098">Code 1 von 11</div><img id="offline-v098-image" class="offline-img" src="qr/offline/v098/QR_01_von_11.png" alt="Offline-QR-Code 1 von 11" width="370" height="370"><div class="controls"><button type="button" id="prev-v098">Zurück</button><button type="button" id="next-v098">Weiter</button></div></div>
-<p><a class="btn secondary" href="downloads/Voyager2_v098_Offline_QR_DE.zip" download>Offline-Paket herunterladen</a></p></section>
-<section class="card wide" id="anleitung-v098"><h2>Messung durchführen</h2><ol><li>Voyager 2 einschalten, Bluetooth aktivieren, Verbindungen mit anderen Sensor-Apps trennen und in phyphox verbinden.</li><li>Messgrößen wählen → oben rechts ▶ starten → START DATA.</li><li>Werte unter Bewegung / Motion und Umgebung / Environment beobachten.</li><li>Auswahlwechsel: STOP DATA → Auswahl anpassen → START DATA.</li><li>Beenden: STOP DATA → ausstehende Benachrichtigungen verarbeiten lassen → phyphox pausieren.</li><li>CSV exportieren; erst danach Messwerte löschen.</li></ol><p>Nach einer Pause ebenfalls zuerst ▶, danach START DATA. Jede Messgröße besitzt eine eigene Zeitspalte; NaN ist kein Nullwert.</p><p><a href="BLUETOOTH_GERAETENAMEN.md">Bluetooth-Gerätenamen und Nummerierung</a> · <a href="manual/v098/Betriebsanleitung_v098.pdf">Vollständige Betriebsanleitung</a></p></section>
-<section class="card wide" id="status-v098"><h2>Abnahme und Grenzen</h2><p>Der Abnahmebericht dokumentiert die praktischen Funktionstests; Releasebericht und Prüfsummen enthalten die technischen Veröffentlichungsprüfungen.</p><p>Die Messlogik ist unverändert. Zeitwerte sind rekonstruiert, keine Gerätezeitstempel. Der IR-Graph zeigt 0–6 m; abweichende Rohwerte bleiben erhalten. Keine unabhängige Kalibrierung, quantitative Genauigkeitsbestimmung oder systematische Langzeitvalidierung.</p><p><a href="releases/v098/ANDROID_ABNAHME.md">Android-Abnahme</a> · <a href="releases/v098/SHA256SUMS.txt">Prüfsummen</a> · <a href="releases/v098/RELEASE_REPORT.md">Releasebericht</a> · <a href="releases/v098/PUBLICATION_PLAN.md">Veröffentlichungsplan</a></p></section>
-</div>
-<details id="historische-versionen"><summary>Archiv: damalige Dokumentationsstände und Downloads v0.9.7 / v0.9.6 / v0.9.5</summary>
-<div class="grid">
- <div class="notice wide"><strong>v0.9.7 – Android-Freigabetests abgeschlossen:</strong> Am 21.11.2026 wurden beide aktuellen Sprachdateien erfolgreich importiert, Bedienhinweise beziehungsweise Übersetzungen geprüft und Messungen durchgeführt. Die Wiederaufnahme STOPP → Pause → ▶ → STARTEN und der Import aller <strong>13 aktuellen Offline-QR-Segmente</strong> mit anschließender IR-Messung waren erfolgreich. Diese Angaben dokumentieren den damaligen Stand vor Veröffentlichung von v0.9.8.</div>
- <section class="card" id="download">
-   <h2><span class="accent">01</span> Direkter Download</h2>
-   <p>Speichere die gewünschte Experimentdatei auf dem Smartphone und öffne oder importiere sie anschließend in phyphox.</p>
-   <a class="btn" href="experiments/Voyager2_v097_DE.phyphox" download>Deutsch herunterladen</a>
-   <a class="btn secondary" href="experiments/Voyager2_v097_DE_EN.phyphox" download>Deutsch + Englisch</a>
-   <p class="note">Voraussetzungen: Voyager 2, ein Android-Smartphone mit Bluetooth und die phyphox-App. Die zweisprachige Datei verwendet die eingestellte App- beziehungsweise Gerätesprache.</p>
-   <p class="note">Veröffentlichte v0.9.6, unverändert: <a href="experiments/Voyager2_v096_DE.phyphox">Deutsch</a> · <a href="experiments/Voyager2_v096_DE_EN.phyphox">Deutsch/Englisch</a> · <a href="qr/online_v096.png">Online-QR</a> · <a href="downloads/Voyager2_v096_Offline_QR_DE.zip">Offline-QR-Paket (acht Codes)</a>.</p>
-   <p class="note">Frühere Ausgabe v0.9.5: <a href="experiments/Voyager2_v095_DE.phyphox">Deutsch</a> · <a href="experiments/Voyager2_v095_DE_EN.phyphox">Deutsch/Englisch</a> · <a href="downloads/Voyager2_v095_Offline_QR_DE.zip">Offline-QR-Paket</a>.</p>
- </section>
- <section class="card" id="online">
-   <h2><span class="accent">02</span> Online-QR-Code</h2>
-   <div class="qr-row">
-      <img class="qrbig" src="qr/online_v097.png" alt="Online-QR-Code für die zweisprachige phyphox-Datei" width="250" height="250">
-      <div class="qr-copy"><p>Öffne den QR-Scanner im phyphox-Hauptmenü und scanne diesen Code. phyphox lädt damit die zweisprachige Experimentdatei. Das Smartphone benötigt für diesen Import eine Internetverbindung.</p>
-      <p><a href="experiments/Voyager2_v097_DE_EN.phyphox">Direkt zur zweisprachigen Experimentdatei</a></p>
-      <p class="note">Der Code enthält einen Verweis auf die auf dieser Seite bereitgestellte .phyphox-Datei.</p></div>
-   </div>
- </section>
- <section class="card wide" id="offline">
-   <h2><span class="accent">03</span> Deutsch – Offline-QR-Codes (13 Stück)</h2>
-   <p>Lade das QR-Paket vorab herunter oder öffne die Codes auf einem zweiten Bildschirm. Scanne anschließend alle 13 nummerierten Codes nacheinander mit dem phyphox-QR-Scanner. Der Import selbst benötigt keine Internetverbindung; die Messung verwendet weiterhin Bluetooth.</p>
-   <div class="viewer">
-      <div class="stepinfo" aria-live="polite" id="qr-counter">Code 1 von 13</div>
-      <img id="offline-code" class="offline-img" src="qr/offline/v097/QR_01_von_13.png" alt="Offline-QR-Code 1 von 13" width="370" height="370">
-      <div class="controls"><button type="button" id="prev">Zurück</button><button type="button" id="next">Weiter</button></div>
-   </div>
-   <p style="margin-top:18px"><a class="btn secondary" href="downloads/Voyager2_v097_Offline_QR_DE.zip" download>Alle Offline-QR-Codes als ZIP</a></p>
- </section>
- <section class="card wide" id="anleitung">
-   <h2>Messung durchführen</h2>
-   <p>Vorbereitung: Voyager 2 einschalten, Bluetooth aktivieren, die Verbindung zu anderen Sensor-Apps beenden und das Experiment in phyphox öffnen.</p>
-   <ol>
-     <li>Den Voyager 2 in phyphox über Bluetooth verbinden.</li>
-     <li>Unter <strong>Sensorauswahl / Sensor Selection</strong> die gewünschten Sensoren auswählen.</li>
-     <li>Die phyphox-Aufzeichnung mit <strong>▶ oben rechts</strong> starten.</li>
-     <li><strong>Danach „Messdaten STARTEN / START DATA“ antippen (empfohlen).</strong> Diesen Ablauf auch beim Wiederaufnehmen nach einer Pause verwenden. Jetzt die Messwerte und Diagramme unter <strong>Bewegung / Motion</strong> und <strong>Umgebung / Weather</strong> beobachten.</li>
-     <li><strong>Sensorwechsel:</strong> „Messdaten STOPPEN / STOP DATA“, neue Sensoren auswählen, wieder „Messdaten STARTEN / START DATA“. Die phyphox-Aufzeichnung bleibt aktiv; falls sie pausiert wurde, auch wieder ▶ starten.</li>
-     <li><strong>Beenden:</strong> erst „Messdaten STOPPEN / STOP DATA“, danach phyphox pausieren.</li>
-     <li><strong>Export:</strong> ⋮ → Daten exportieren → CSV → speichern/teilen.</li>
-   </ol>
-   <div class="notice"><strong>Startreihenfolge:</strong> Empfohlen: Sensoren auswählen, dann ▶ oben rechts, danach „Messdaten STARTEN“. STARTEN vor ▶ funktionierte beim erstmaligen Messstart, nach dem Pausieren und Wiederaufnehmen jedoch nicht zuverlässig. Die Ursache ist nicht abschließend geklärt. Deshalb empfehlen wir immer ▶ → „Messdaten STARTEN“.</div>
-   <p><strong>NaN im CSV:</strong> „Not a Number“ kennzeichnet unter anderem Auffüllwerte unterschiedlich langer Datenreihen. NaN ist nicht gleich null und nicht automatisch ein Sensordefekt; auch fehlende oder ungültige Zahlenwerte können so erscheinen. Nutze die <strong>separate Zeitspalte jeder Messgröße</strong>, da dieselbe Tabellenzeile nicht automatisch denselben Messzeitpunkt bedeutet. NaN nicht ungeprüft durch null ersetzen.</p>
-   <p>Mehrere Geräte: <a href="BLUETOOTH_GERAETENAMEN.md">Bluetooth-Gerätenamen und Nummerierung</a>. Am <strong>18.11.2026</strong> wurden genau zwei Voyager 2 erfolgreich in <strong>PL Voyager 2-01</strong> und <strong>PL Voyager 2-02</strong> umbenannt und anschließend mit der bestehenden Integration verwendet. Die erste Namensübernahme war sofort, die zweite verzögert; ein Neustart scheint geholfen zu haben. Das Suchmuster <strong>PL Voyager 2</strong> bleibt unverändert. Die Erprobung umfasst nicht alle 14 Unterrichtsgeräte; Beobachtungen zum Herstellerdialog und zu verzögerten Anzeigen stehen in der Anleitung.</p>
-   <div class="notice"><strong>Hinweis zur Zeitachse:</strong> Die Zeitpunkte werden aus BLE-Empfangszeiten und einer angenommenen Abtastrate von ungefähr 20 Hz abgeschätzt. Es handelt sich nicht um Hardware-Zeitstempel des Sensors. Während Verbindungsunterbrechungen entstehen Datenlücken.</div>
- </section>
- <section class="card wide" id="bedienungstest">
-   <h2>Entwicklungstest der Bedienhinweise</h2>
-   <p>Diese separat benannten Testexperimente auf Basis von v0.9.6 ergänzen die neue Reihenfolge und direkt sichtbare START-Hinweise in phyphox. <strong>Die Benutzerführung wurde am 18.11.2026 mit genau zwei Voyager 2 erfolgreich erprobt.</strong> Es handelt sich um einen durch die testende Person bestätigten qualitativen Funktionstest. Messlogik, BLE-Steuerung, Diagramme und CSV-Konfiguration sind unverändert; die Testexperimente bleiben Entwicklungsstände.</p>
-   <p><a href="experiments/tests/Voyager2_Benutzerfuehrung_Test_DE.phyphox" download>Testdatei Deutsch</a> · <a href="experiments/tests/Voyager2_Benutzerfuehrung_Test_DE_EN.phyphox" download>Testdatei Deutsch/Englisch</a></p>
-   <p class="note">Die veröffentlichten v0.9.5- und v0.9.6-Downloads und QR-Pakete bleiben unverändert. Die Testexperimente sind durch eigene Titel erkennbar.</p>
-   <p><strong>Experiment 057.5:</strong> <a href="IR_RANGEFINDER_057.md">IR-Entwicklung, Pufferfehler und erfolgreiche Integration</a>. Die ursprüngliche isolierte Datei zeigte keine IR-Werte; Debug01 korrigiert den fehlenden Pufferverbrauch und wurde anschließend erfolgreich auf Android getestet. Auch die gemeinsame Zehnfach-Auswahl hat die Tests vom 19.11.2026 bestanden. <a href="experiments/tests/Voyager2_Sensorwahl_10_IR_057_Test_DE.phyphox">Getesteter Stand DE</a> · <a href="experiments/tests/Voyager2_Sensorwahl_10_IR_057_Test_DE_EN.phyphox">Getesteter Stand DE/EN</a>. Die getesteten Dateien bleiben unverändert.</p>
- </section>
- <section class="card wide" id="messgroessen">
-   <h2>Erfasste Messgrößen</h2>
-   <p>Beschleunigung (m/s²), Winkelgeschwindigkeit (rad/s) und Magnetfeld (µT) werden jeweils in drei Raumachsen aufgezeichnet. Hinzu kommen interne Temperatur und externe Temperatursonde (jeweils °C), barometrischer Druck (hPa in der Anzeige, Pa im CSV-Export), relative Luftfeuchtigkeit (%), Hitzeindex (°C), Umgebungslichtintensität (lx) und IR-Entfernung (m). Der angegebene IR-Messbereich beträgt 0,001–6,0 m; die feste Diagrammachse 0–6 m begrenzt nur die Anzeige, nicht Wertanzeige oder CSV-Rohwerte.</p>
-   <p>Die zehn Messgrößen sind einzeln oder gleichzeitig auswählbar und ergeben zusammen 16 numerische Messkanäle. Mit zehn separaten geschätzten Zeitspalten enthält der CSV-Export 26 Spalten.</p>
- </section>
- <section class="card wide" id="grenzen">
-   <h2>Stand der Erprobung und Einschränkungen</h2>
-   <p>Die BLE-Steuerung, dynamische Sensorauswahl, Messwertdarstellung und der CSV-Export wurden mit einem PocketLab Voyager 2 und einem Android-Smartphone praktisch getestet. Die externe Temperatursonde wurde einzeln, gemeinsam mit interner Temperatur, gemeinsam mit Beschleunigung und mit allen neun Messgrößen funktional getestet.</p>
-   <p><strong>Bestätigte Android-Abschlussprüfungen vom 15.11.2026:</strong> Die endgültige deutsche und die zweisprachige v0.9.6-Experimentdatei wurden erfolgreich importiert und visuell geprüft. Alle acht korrigierten Offline-QR-Codes wurden erfolgreich in phyphox importiert. Die externe Temperatursonde ist in Sensorauswahl und Info-/Hilfetexten vorhanden; eine Temperaturmessung mit der Sonde war erfolgreich. Die gleichzeitige Erfassung aller neun Messgrößen war bereits zuvor erfolgreich getestet. Die veröffentlichte Website und ihre Downloads wurden am 15.11.2026 per HTTP geprüft; der Online-QR-Import auf Android bleibt ein offener manueller Test.</p>
-   <p><strong>Android-Funktionstests vom 19.11.2026, Experiment 057.5:</strong> IR allein; IR mit Licht, externer Sonde oder Beschleunigung; alle zehn Messgrößen; Wiederverbindung und erneute Messung; zweisprachige Datei. Wandabstand und Taschenlampe wurden unabhängig verändert, ohne den Sensor abzudecken. IR und Licht reagierten gleichzeitig qualitativ passend. Dies bestätigt Funktion und Kanalzuordnung, keine quantitative Kalibrierung.</p>
-   <p>Keine unabhängige Kalibrierung oder systematische Langzeitstabilitätsprüfung. Die BLE-Zeitbasis bleibt angenähert. Negative IR-Werte und Werte um 8,191 m sind ungeklärt; sie bleiben ungefiltert, ohne Interpolation oder Nullersetzung erhalten. Für die bisherigen Umweltkanäle bleibt der erste passende Paketdurchlauf nach START unterdrückt; IR und Bewegungskanäle behalten ihn. Weitere externe Fühler und abgeleitete Bewegungsgrößen fehlen weiterhin.</p>
-   <p>Bis zu acht Notifications je Analysezyklus; weitere bleiben vorgemerkt. Ungültige Mischstapel werden vollständig verworfen und gezählt. Nach STOPP gegebenenfalls das Leeren des vorgemerkten Puffers vor dem Pausieren abwarten. Empfangs-/Wartepuffer können unter dauerhafter Überlast wachsen; Rechenlast und Speicherverhalten sind nicht systematisch langzeitgeprüft. Messwertpuffer halten höchstens 12.000 Werte je Kanal, bei etwa 20 Hz ungefähr zehn Minuten: rechtzeitig exportieren. Die Gerätenummerierung wurde an genau zwei Geräten erprobt, nicht an allen 14 Unterrichtsgeräten.</p>
-   <p><strong>Bestätigte finale Android-Nachtests vom 21.11.2026:</strong> Die aktuellen deutschen und zweisprachigen v0.9.7-Dateien aus Commit <code>88396e544828249942015b697ca2dbde89c628b1</code> bestanden Import, Bedienhinweise beziehungsweise Übersetzungen und Messung. Die Wiederaufnahme STOPP → Pause → ▶ → STARTEN sowie alle 13 aktuellen Offline-QR-Segmente mit anschließender IR-Messung wurden erfolgreich geprüft. Frühere Zwölf-Code-Tests betrafen einen vorherigen Kandidatenstand; die Funktionstests sind keine quantitative Kalibrierung.</p>
-   <p><strong>Historischer Stand:</strong> Die in diesem Archiv genannten Tests und Versionsangaben beziehen sich auf frühere Entwicklungen. Maßgeblich für den aktuellen Download ist v0.9.8 im oberen Seitenbereich.</p>
- </section>
-</div>
-</details>
+
+<main id="hauptinhalt" class="container">
+  <section class="section" id="downloads" aria-labelledby="download-title">
+    <h2 id="download-title">Experimentdateien herunterladen</h2>
+    <p class="section-intro">Für den direkten Import die gewünschte <code>.phyphox</code>-Datei auf dem Android-Smartphone öffnen. Benötigt werden phyphox, aktiviertes Bluetooth und ein PocketLab Voyager 2.</p>
+    <div class="grid">
+      <article class="card">
+        <p class="version-name">v0.9.8 · Deutsch</p>
+        <h3>Deutsche Version</h3>
+        <p>Alle Beschriftungen und Hilfetexte bleiben auf Deutsch.</p>
+        <a class="button" href="experiments/Voyager2_v098_DE.phyphox" download>DE-Datei herunterladen</a>
+      </article>
+      <article class="card">
+        <p class="version-name">v0.9.8 · Deutsch/Englisch</p>
+        <h3>Zweisprachige Version</h3>
+        <p>Die angezeigte Sprache richtet sich nach der wirksamen phyphox-App-Sprache.</p>
+        <a class="button" href="experiments/Voyager2_v098_DE_EN.phyphox" download>DE/EN-Datei herunterladen</a>
+      </article>
+    </div>
+    <p class="link-line">Ausführliche Anleitung: <a href="manual/v098/Betriebsanleitung_v098.pdf">Betriebsanleitung als PDF</a> · <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/releases/tag/v0.9.8">GitHub-Release v0.9.8</a></p>
+  </section>
+
+  <section class="section" id="qr-import" aria-labelledby="qr-title">
+    <h2 id="qr-title">Alternativ per QR-Code importieren</h2>
+    <p class="section-intro">Den QR-Scanner im phyphox-Hauptmenü öffnen und die Codes auf einem zweiten Bildschirm oder ausgedruckt anzeigen. Online- und Offline-Import sind unterschiedliche Verfahren.</p>
+    <div class="grid">
+      <article class="card qr-card" id="online-v098">
+        <div class="qr-content">
+          <h3>Online-QR-Code · DE/EN</h3>
+          <p>Ein Code genügt. phyphox lädt die zweisprachige Experimentdatei von GitHub Pages; dafür ist eine Internetverbindung erforderlich.</p>
+          <img class="qr-image" src="qr/online_v098.png" alt="Online-QR-Code für den Import der zweisprachigen v0.9.8-Datei" width="270" height="270">
+        </div>
+        <p class="link-line"><a href="qr/online_v098.png" download>QR-Bild speichern</a> · <a href="experiments/Voyager2_v098_DE_EN.phyphox">Experimentdatei direkt öffnen</a></p>
+      </article>
+      <article class="card qr-card" id="offline-v098">
+        <div class="qr-content">
+          <h3>Offline-QR-Codes · Deutsch</h3>
+          <p>Alle <strong>11 nummerierten Codes</strong> in Reihenfolge scannen. Der Import benötigt kein Internet. Keine Codes verschiedener Versionen kombinieren.</p>
+          <div class="qr-viewer" id="viewer-v098" role="region" aria-label="Elf Offline-QR-Codes für v0.9.8" tabindex="0">
+            <p class="qr-progress" id="counter-v098" aria-live="polite">Code 1 von 11</p>
+            <img class="qr-image" id="offline-v098-image" src="qr/offline/v098/QR_01_von_11.png" alt="Offline-QR-Code 1 von 11" width="340" height="340">
+            <div class="qr-controls">
+              <button type="button" id="prev-v098" disabled>Zurück</button>
+              <button type="button" id="next-v098">Weiter</button>
+            </div>
+          </div>
+          <noscript><p>Ohne JavaScript die einzelnen Codes aus dem ZIP-Paket öffnen.</p></noscript>
+        </div>
+        <p class="link-line"><a href="downloads/Voyager2_v098_Offline_QR_DE.zip" download>ZIP mit allen 11 Codes herunterladen</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="messung" aria-labelledby="messung-title">
+    <h2 id="messung-title">Messung durchführen</h2>
+    <p class="section-intro">Die phyphox-Aufzeichnung und der Bluetooth-Datenstrom werden getrennt gestartet und gestoppt.</p>
+    <ol class="steps">
+      <li><strong>Verbinden</strong><p>Voyager 2 einschalten, Bluetooth aktivieren und andere Verbindungen zum Sensor trennen. In phyphox das Gerät auswählen; der Name muss <code>PL Voyager 2</code> enthalten.</p></li>
+      <li><strong>Messgruppen wählen und starten</strong><p>In „Sensorauswahl / Sensor Selection“ die gewünschten Größen aktivieren. <strong>Zuerst ▶ oben rechts</strong> starten, danach „Messdaten STARTEN / START DATA“.</p></li>
+      <li><strong>Messwerte beobachten oder wechseln</strong><p>Unter „Bewegung / Motion“ und „Umgebung / Environment“ messen. Für eine andere Auswahl: <strong>STOP DATA → Auswahl ändern → START DATA</strong>. Die phyphox-Aufzeichnung kann weiterlaufen.</p></li>
+      <li><strong>Beenden und exportieren</strong><p><strong>STOP DATA</strong> betätigen, wartende BLE-Benachrichtigungen gegebenenfalls verarbeiten lassen und dann phyphox pausieren. Über <strong>⋮ → Daten exportieren → CSV</strong> speichern oder teilen.</p></li>
+    </ol>
+    <div class="hint"><p><strong>Nach einer Pause:</strong> erneut zuerst ▶ und danach START DATA. Das Papierkorb-Symbol löscht Messwerte; erst nach erfolgreichem Export verwenden. <a href="BLUETOOTH_GERAETENAMEN.md">Hinweise zu Gerätenamen und Nummerierung</a>.</p></div>
+  </section>
+
+  <section class="section" id="messgroessen" aria-labelledby="sensor-title">
+    <h2 id="sensor-title">Welche Größen werden erfasst?</h2>
+    <p class="section-intro">Zehn auswählbare Messgruppen ergeben 16 numerische Kanäle. Für jede Gruppe gibt es eine eigene Zeitspalte im CSV-Export.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Bewegung · 9 Kanäle</h3>
+        <ul class="group-list">
+          <li>Beschleunigung X/Y/Z (m/s²)</li>
+          <li>Winkelgeschwindigkeit X/Y/Z (rad/s)</li>
+          <li>Magnetfeld X/Y/Z (µT)</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Umgebung · 7 Kanäle</h3>
+        <ul class="group-list">
+          <li>Externe Temperatursonde (°C)</li>
+          <li>Interne Temperatur (°C)</li>
+          <li>Luftdruck (hPa in der Anzeige; Pa im CSV)</li>
+          <li>Relative Luftfeuchtigkeit (%)</li>
+          <li>Hitzeindex (°C)</li>
+          <li>Beleuchtungsstärke (lx)</li>
+          <li>IR-Entfernung (m)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="grenzen" aria-labelledby="grenzen-title">
+    <h2 id="grenzen-title">Dateninterpretation und Grenzen</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Zeitwerte und CSV</h3>
+        <p>Die Zeitwerte werden aus BLE-Empfangszeitpunkten mit einem angenommenen Rekonstruktionsintervall von 0,05 s bestimmt. Es sind keine Gerätezeitstempel. Gleich nummerierte CSV-Zeilen bedeuten nicht zwangsläufig gleichzeitige Messungen.</p>
+        <p><code>NaN</code> ist kein Nullwert; es kann beispielsweise unterschiedlich lange Messreihen auffüllen.</p>
+      </article>
+      <article class="card">
+        <h3>IR-Werte und Messgenauigkeit</h3>
+        <p>Das IR-Diagramm zeigt 0–6 m. Negative Werte und Werte um 8,191 m bleiben in Anzeige und Export erhalten; ihre Bedeutung ist ungeklärt.</p>
+        <p>Eine unabhängige Kalibrierung, quantitative Genauigkeitsbestimmung oder systematische Langzeitprüfung wurde nicht durchgeführt.</p>
+      </article>
+    </div>
+    <details class="archive" style="margin-top:16px">
+      <summary>Weitere technische Hinweise</summary>
+      <div class="archive-inner">
+        <p class="technical-note">Die sechs Umgebungsgruppen Temperatursonde, interne Temperatur, Luftdruck, Luftfeuchtigkeit, Hitzeindex und Beleuchtungsstärke verwenden einen Initialisierungsfilter. Bewegungsmessungen und IR-Entfernung sind davon ausgenommen.</p>
+        <p class="technical-note">Je Analysezyklus verarbeitet phyphox bis zu acht BLE-Benachrichtigungen; weitere werden gepuffert. Softwareseitige Verwerfungszähler belegen keine Funkverluste. Die Empfangspuffer können bei Überlast wachsen; die Messwertcontainer speichern maximal 12.000 Werte je Kanal.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="dokumentation" aria-labelledby="docs-title">
+    <h2 id="docs-title">Dokumentation und Nachweise</h2>
+    <p class="section-intro">Die Android-Abnahme umfasst 16 bestätigte Funktionstests. Diese Tests belegen keine quantitative Messgenauigkeit. Weitere technische Angaben sind in den verlinkten Dokumenten enthalten.</p>
+    <div class="doc-links">
+      <a href="manual/v098/Betriebsanleitung_v098.pdf">Betriebsanleitung v0.9.8 (PDF)</a>
+      <a href="releases/v098/ANDROID_ABNAHME.md">Android-Abnahme und Online-QR-Test</a>
+      <a href="releases/v098/RELEASE_REPORT.md">Technischer Releasebericht</a>
+      <a href="releases/v098/SHA256SUMS.txt">SHA-256-Prüfsummen des Releases</a>
+      <a href="BLUETOOTH_GERAETENAMEN.md">Bluetooth-Gerätenamen und Nummerierung</a>
+      <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox">GitHub-Repository und Quelltexte</a>
+    </div>
+  </section>
+
+  <details class="archive" id="historische-versionen">
+    <summary>Frühere Versionen (v0.9.5–v0.9.7) anzeigen</summary>
+    <div class="archive-inner">
+      <p class="archive-note">Diese Downloads bleiben als historische Entwicklungsstände verfügbar. Für neue Messungen wird v0.9.8 empfohlen.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Version</th><th scope="col">Deutsch</th><th scope="col">Deutsch/Englisch</th><th scope="col">Offline-Paket</th><th scope="col">Online-QR</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">v0.9.7</th><td><a href="experiments/Voyager2_v097_DE.phyphox">DE-Datei</a></td><td><a href="experiments/Voyager2_v097_DE_EN.phyphox">DE/EN-Datei</a></td><td><a href="downloads/Voyager2_v097_Offline_QR_DE.zip">13 Codes</a></td><td><a href="qr/online_v097.png">PNG</a></td></tr>
+            <tr><th scope="row">v0.9.6</th><td><a href="experiments/Voyager2_v096_DE.phyphox">DE-Datei</a></td><td><a href="experiments/Voyager2_v096_DE_EN.phyphox">DE/EN-Datei</a></td><td><a href="downloads/Voyager2_v096_Offline_QR_DE.zip">8 Codes</a></td><td><a href="qr/online_v096.png">PNG</a></td></tr>
+            <tr><th scope="row">v0.9.5</th><td><a href="experiments/Voyager2_v095_DE.phyphox">DE-Datei</a></td><td><a href="experiments/Voyager2_v095_DE_EN.phyphox">DE/EN-Datei</a></td><td><a href="downloads/Voyager2_v095_Offline_QR_DE.zip">Paket</a></td><td><a href="qr/online.png">PNG</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="historic-qr">
+        <summary>Offline-QR-Codes für v0.9.7 einzeln anzeigen</summary>
+        <p class="archive-note" style="margin-top:14px">Alle 13 Codes dieser historischen Version der Reihe nach scannen; nicht mit v0.9.8 kombinieren.</p>
+        <div class="qr-viewer" role="region" aria-label="13 Offline-QR-Codes für v0.9.7" tabindex="0">
+          <p class="qr-progress" id="qr-counter" aria-live="polite">Code 1 von 13</p>
+          <img class="qr-image" id="offline-code" src="qr/offline/v097/QR_01_von_13.png" alt="Offline-QR-Code 1 von 13 für v0.9.7" width="340" height="340">
+          <div class="qr-controls"><button type="button" id="prev" disabled>Zurück</button><button type="button" id="next">Weiter</button></div>
+        </div>
+      </details>
+      <p class="link-line">Entwicklungsnachweise: <a href="IR_RANGEFINDER_057.md">IR-Integration (Experiment 057)</a> · <a href="releases/v098/RELEASE_NOTES.md">Releasehinweise v0.9.8</a></p>
+    </div>
+  </details>
 </main>
-<footer>Unabhängiger experimenteller Prototyp im Rahmen eines Physikstudiums, Version v0.9.8, veröffentlicht am 04.12.2026. Keine offizielle Integration oder Zusammenarbeit mit den Anbietern von PocketLab und phyphox. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox">Quellrepository und technische Hinweise</a>. Eigene Beiträge: öffentlich verfügbarer Quellcode unter der PolyForm Noncommercial License 1.0.0, keine OSI-konforme Open-Source-Software. <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/docs/LIZENZ.md">Lizenz, Bildungs- und Forschungsnutzung, Weitergabe und Zitierung</a>.</footer>
-</div>
-<script>
-(() => {
-let i=1;const N=13;
-const img=document.getElementById('offline-code');
-const counter=document.getElementById('qr-counter');
-const update=()=>{const nr=String(i).padStart(2,'0');img.src=`qr/offline/v097/QR_${nr}_von_${N}.png`;img.alt=`Offline-QR-Code ${i} von ${N}`;counter.textContent=`Code ${i} von ${N}`;document.getElementById('prev').disabled=i===1;document.getElementById('next').disabled=i===N;};
-document.getElementById('prev').addEventListener('click',()=>{if(i>1){i--;update();}});
-document.getElementById('next').addEventListener('click',()=>{if(i<N){i++;update();}});
-update();
-})();
-</script>
+
+<footer>
+  <div class="container">
+    <p>Unabhängige Entwicklung von Alexander Vidoni im Rahmen einer Bachelorarbeit in Physik. Keine offizielle Verbindung oder Zusammenarbeit mit PocketLab oder phyphox. Produkt- und Projektnamen gehören den jeweiligen Rechteinhabern.</p>
+    <p>Eigene Beiträge unter <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>; öffentlich einsehbarer Quellcode, keine OSI-konforme Open-Source-Software. <a href="LIZENZ.md">Lizenzhinweise</a> · <a href="https://github.com/vidonialex/pocketlab-voyager2-phyphox/blob/main/CITATION.cff">Zitiermetadaten</a>.</p>
+  </div>
+</footer>
 
 <script>
 (() => {
-let current=1;const total=11;
-const img=document.getElementById('offline-v098-image'),counter=document.getElementById('counter-v098');
-const update=()=>{const nr=String(current).padStart(2,'0');img.src=`qr/offline/v098/QR_${nr}_von_${total}.png`;img.alt=`Offline-QR-Code ${current} von ${total}`;counter.textContent=`Code ${current} von ${total}`;document.getElementById('prev-v098').disabled=current===1;document.getElementById('next-v098').disabled=current===total;};
-document.getElementById('prev-v098').addEventListener('click',()=>{if(current>1){current--;update();}});
-document.getElementById('next-v098').addEventListener('click',()=>{if(current<total){current++;update();}});update();
+  let current=1;const total=11;
+  const img=document.getElementById('offline-v098-image');
+  const counter=document.getElementById('counter-v098');
+  const prev=document.getElementById('prev-v098');
+  const next=document.getElementById('next-v098');
+  const viewer=document.getElementById('viewer-v098');
+  const update=()=>{
+    const nr=String(current).padStart(2,'0');
+    img.src=`qr/offline/v098/QR_${nr}_von_${total}.png`;
+    img.alt=`Offline-QR-Code ${current} von ${total}`;
+    counter.textContent=`Code ${current} von ${total}`;
+    prev.disabled=current===1;
+    next.disabled=current===total;
+  };
+  prev.addEventListener('click',()=>{if(current>1){current--;update();}});
+  next.addEventListener('click',()=>{if(current<total){current++;update();}});
+  viewer.addEventListener('keydown',event=>{
+    if(event.key==='ArrowRight'&&current<total){current++;update();event.preventDefault();}
+    if(event.key==='ArrowLeft'&&current>1){current--;update();event.preventDefault();}
+  });
+  update();
+})();
+(() => {
+  let i=1;const N=13;
+  const img=document.getElementById('offline-code');
+  const counter=document.getElementById('qr-counter');
+  const prev=document.getElementById('prev');
+  const next=document.getElementById('next');
+  const update=()=>{
+    const nr=String(i).padStart(2,'0');
+    img.src=`qr/offline/v097/QR_${nr}_von_${N}.png`;
+    img.alt=`Offline-QR-Code ${i} von ${N} für v0.9.7`;
+    counter.textContent=`Code ${i} von ${N}`;
+    prev.disabled=i===1;
+    next.disabled=i===N;
+  };
+  prev.addEventListener('click',()=>{if(i>1){i--;update();}});
+  next.addEventListener('click',()=>{if(i<N){i++;update();}});
+  update();
 })();
 </script>
 </body>
