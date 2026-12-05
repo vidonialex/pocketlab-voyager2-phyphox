@@ -34,3 +34,16 @@ jobs:
         run: python -m pip install pillow zxing-cpp
       - name: QR-Codes decodieren und pruefen
         run: python scripts/check_v098_qr.py
+      - name: Browser-Abhaengigkeiten installieren
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Desktop- und Mobile-Smoke-Test
+        run: python scripts/check_website.py
+      - name: Website-Screenshots bereitstellen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-previews
+          path: website_screenshots/
+          if-no-files-found: ignore
